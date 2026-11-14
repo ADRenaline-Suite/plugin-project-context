@@ -4,7 +4,7 @@
 
 # Refresco del contexto
 
-Fuente: Martraire, *Living Documentation* (2019). El archivo publicado es una instantánea. Un cambio publica la siguiente. La regla de la suite es la misma: el siguiente `<NNN>`, y la fila anterior en `superseded` (`doc/arch/adr-001-estado-numeros-inmutabilidad.md`).
+Fuente: Martraire, *Living Documentation* (2019). El archivo publicado es una instantánea. Un cambio publica la siguiente. La regla de la suite es la misma: el siguiente `<NNN>`, y la fila anterior en `superseded` (`adrenaline/software-architect/001-adr-estado-numeros-inmutabilidad.md`).
 
 El agente lee `refresh.md`, no este archivo.
 
@@ -15,9 +15,9 @@ Los cortes cuyas fuentes citadas cambiaron, y una nota de deriva en un juicio qu
 ## Cómo hacerlo
 
 1. Lee `STATUS.md`. Si falta, no escribas nada.
-2. Para cada corte `accepted`, lee las rutas de `notas` (`sources:`).
+2. Para cada corte `accepted` y cada entrada, archivo de rutas y catálogo `accepted`, lee las rutas de `notas` (`sources:`). Un archivo de asunto `accepted` anterior se lee igual.
 3. Si esos archivos no cambiaron, deja la fila.
-4. Si cambió un hecho extraído de un corte, escribe el siguiente `<NNN>` de ese asunto, marca la fila anterior `superseded` y la nueva `accepted`. Actualiza `read:`.
+4. Si cambió un hecho extraído de un corte, de una entrada, de un archivo de rutas o del catálogo, escribe el siguiente `<NNN>` de esa pieza, marca la fila anterior `superseded` y la nueva `accepted`. La entrada nueva y el archivo de rutas se quedan en la misma carpeta `<subject>/`. El catálogo se queda en la raíz de la salida. Actualiza `read:`. Un archivo de asunto anterior que este turno reemplaza queda `superseded` por la entrada.
 5. Si el índice aceptado nombra un archivo que este turno sustituyó, escribe el siguiente índice para que «Dónde mirar después» apunte al archivo nuevo, y sustituye el índice anterior. Ese apuntador es un hecho, no un propósito nuevo.
 6. Lee `ORIGIN.json` en cada hijo directo de la raíz del proyecto, en cada hijo directo de `adrenaline/` en esa raíz, y en cada ruta de `outputDirs` de `.cursor/adrenaline.json`. Una ruta encontrada dos veces es una fila. No recorras ningún otro directorio. `adrenaline/` mismo no es una fila. Si el índice aceptado no tiene la sección de salida de la suite, o sus filas no coinciden con esos archivos, escribe el siguiente índice. Conserva el propósito y el apuntador. Actualiza la salida de la suite y, si este turno también sustituyó un archivo, dónde mirar después. Sustituye el índice anterior. Un marcador que falta o no es válido no es una fila. No infieras una carpeta por su nombre.
 7. Si cambió una fuente citada por el propósito del índice, el límite o la recomendación, no reescribas ese juicio. Añade `drift: <ruta>` en `notas` cuando aún no esté. Deja `estado` como está. La respuesta nombra el command que lo republica: `/context-index`, `/context-boundary` o `/context-recommend`.
@@ -26,7 +26,7 @@ Los cortes cuyas fuentes citadas cambiaron, y una nota de deriva en un juicio qu
 
 ## Plantilla
 
-Un corte republicado usa la plantilla de [slice.es.md](slice.es.md). Un índice republicado usa la plantilla de [index.es.md](index.es.md). Una nota de deriva no tiene archivo propio.
+Un corte republicado usa la plantilla de [slice.es.md](slice.es.md). Una entrada, un archivo de rutas o un catálogo republicados usan la plantilla de [subject.es.md](subject.es.md). La entrada y el archivo de rutas se quedan en la misma carpeta `<subject>/`. El catálogo se queda en la raíz de la salida. Un índice republicado usa la plantilla de [index.es.md](index.es.md). Una nota de deriva no tiene archivo propio.
 
 ## Ejemplo
 

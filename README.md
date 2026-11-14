@@ -14,7 +14,7 @@ The first scan does not run by itself. The session hook only marks drift after a
 
 Type `/context-start`. It writes the first picture in `adrenaline/project-context/`: the index, the boundary, a slice for each concern that has a source, the map, and the recommendation when a signal was read. A concern with no source, and a recommendation with no signal, are not files. It also writes one sentence into `AGENTS.md` at the project root, telling the agent to open the accepted index. If that sentence is already there, the file stays as it is. A purpose or an external entity the repository does not state stays "not observed". It does not refresh.
 
-The same pieces, one at a time, stay `/context-index`, `/context-boundary`, `/context-slice`, `/context-map`, and `/context-recommend`.
+The same pieces, one at a time, stay `/context-index`, `/context-boundary`, `/context-slice`, `/context-map`, and `/context-recommend`. A named project gets its own folder with `/context-subject`.
 
 The first run and the later update are in [Order of the commands](#order-of-the-commands).
 
@@ -46,7 +46,9 @@ Portable, for any agent that follows [Agent Skills](https://agentskills.io/speci
 
 Cursor and Claude Code:
 
-- Eight commands: `/context-help`, `/context-start`, and one per piece. In Cursor, `/context-start`. In Claude Code, `/plugin-project-context:context-start`.
+- Nine commands: `/context-help`, `/context-start`, `/context-subject`, and one per piece. In Cursor, `/context-start`. In Claude Code, `/plugin-project-context:context-start`.
+
+- One agent, `plugin-project-context`. It follows this plugin's skills and names when to ask another plugin. The method stays in the skill.
 
 Cursor only:
 
@@ -145,6 +147,10 @@ Writes one row per project in this workspace and the relation a file shows betwe
 
 Writes which ADRenaline plugins match a signal that was read, such as an OpenAPI file or a UI dependency. The list stays a proposal. Use it when you want to know what else to install. It does not install anything. With no matching signal, it writes nothing.
 
+#### `/context-subject`
+
+Writes one folder for a project the person named. The folder holds two files: an entry (code path, port, how it starts, dependencies, and a role only when a file states it) and a routes table copied from the routes or API file. A catalog at `adrenaline/project-context/` says which folder to open for a code path. Use it when that project should stand on its own. It does not open a folder for every manifest. What was not read stays "not observed". It does not write an architecture manual or a testing practice.
+
 #### `/context-refresh`
 
 Reads the sources the accepted slices cite. When a source changed, it writes the next file and marks the previous one superseded. When the purpose, the boundary, or the recommendation is stale, it marks drift and names the command that rewrites that piece. It does not invent a new purpose. With no earlier picture, it writes nothing.
@@ -165,6 +171,7 @@ Reads the sources the accepted slices cite. When a source changed, it writes the
 | `/context-slice` | Slice | [slice](skills/maintain-context/references/slice.md) |
 | `/context-map` | Map | [map](skills/maintain-context/references/map.md) |
 | `/context-recommend` | Recommendation | [recommendation](skills/maintain-context/references/recommendation.md) |
+| `/context-subject` | Subject | [subject](skills/maintain-context/references/subject.md) |
 | `/context-refresh` | Refresh | [refresh](skills/maintain-context/references/refresh.md) |
 
 ## Output
@@ -176,6 +183,9 @@ Reads the sources the accepted slices cite. When a source changed, it writes the
 | `<NNN>-slice-<topic>.md` | One concern, each fact with its source |
 | `<NNN>-map-<topic>.md` | Projects and observed relations |
 | `<NNN>-recommendation-<topic>.md` | Suite plugins matched to a signal, `proposed` |
+| `<subject>/<NNN>-entry-<topic>.md` | One named project: code path, port, how it starts, dependencies, role when a file states it |
+| `<subject>/<NNN>-routes-<topic>.md` | Routes copied from a routes or API file, or one row of "not observed" |
+| `<NNN>-catalog-<topic>.md` | Code path, folder, and the two files, so a later task opens the right folder |
 | `STATUS.md` | `N`, `archivo`, `estado`, `sustituye`, `notas` |
 | `ORIGIN.json` | Folder marker: `suite`, `plugin`, `repository`, `convention` `adr-001`. Not an `<NNN>` file |
 

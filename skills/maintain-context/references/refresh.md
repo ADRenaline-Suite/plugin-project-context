@@ -4,7 +4,7 @@
 
 # Context refresh
 
-Source: Martraire, *Living Documentation* (2019). The published file is a snapshot. A change publishes the next one. The suite rule is the same: the next `<NNN>`, and the previous row `superseded` (`doc/arch/adr-001-estado-numeros-inmutabilidad.md`).
+Source: Martraire, *Living Documentation* (2019). The published file is a snapshot. A change publishes the next one. The suite rule is the same: the next `<NNN>`, and the previous row `superseded` (`adrenaline/software-architect/001-adr-estado-numeros-inmutabilidad.md`).
 
 ## What it fixes
 
@@ -13,9 +13,9 @@ The slices whose cited sources changed, and a drift note on a judgment that a ho
 ## How to do it
 
 1. Read `STATUS.md`. If it is missing, write nothing.
-2. For each `accepted` slice, read the paths in `notas` (`sources:`).
+2. For each `accepted` slice and each `accepted` entry, routes file, and catalog, read the paths in `notas` (`sources:`). An older `accepted` subject file is read the same way.
 3. If those files are unchanged, leave the row.
-4. If an extracted fact in a slice changed, write the next `<NNN>` for that concern, mark the previous row `superseded`, and mark the new row `accepted`. Update `read:`.
+4. If an extracted fact in a slice, an entry, a routes file, or the catalog changed, write the next `<NNN>` for that concern, mark the previous row `superseded`, and mark the new row `accepted`. A new entry or routes file stays in the same `<subject>/` folder. The catalog stays at the output root. Update `read:`. An older subject file that this turn replaces is `superseded` by the entry.
 5. If the accepted index names a file that this turn superseded, write the next index so "Where to look next" points at the new file, and supersede the previous index. That pointer is a fact, not a new purpose.
 6. Read `ORIGIN.json` in each direct child of the project root, in each direct child of `adrenaline/` at that root, and in each `outputDirs` path of `.cursor/adrenaline.json`. A path found twice is one row. Do not walk any other directory. `adrenaline/` itself is not a row. If the accepted index has no Suite output section, or its rows do not match those files, write the next index. Keep the purpose and the pointer. Update suite output and, when this turn also superseded a file, where to look next. Supersede the previous index. A missing or invalid marker is not a row. Do not infer a folder from its name.
 7. If a source cited by an index purpose, a boundary, or a recommendation changed, do not rewrite that judgment. Append `drift: <path>` in `notas` when it is not already there. Leave `estado` as it is. The reply names the command that republishes it: `/context-index`, `/context-boundary`, or `/context-recommend`.
@@ -24,7 +24,7 @@ The slices whose cited sources changed, and a drift note on a judgment that a ho
 
 ## Template
 
-A republished slice uses the template in [slice.md](slice.md). A republished index uses the template in [index.md](index.md). A drift note does not have its own file.
+A republished slice uses the template in [slice.md](slice.md). A republished entry, routes file, or catalog uses the template in [subject.md](subject.md). The entry and the routes file stay in the same `<subject>/` folder. The catalog stays at the output root. A republished index uses the template in [index.md](index.md). A drift note does not have its own file.
 
 ## Example
 

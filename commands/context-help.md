@@ -1,6 +1,6 @@
 ---
 name: context-help
-description: "ADRenaline. Help: catalog of plugin-project-context (skills, rules, commands)."
+description: "ADRenaline. Help: catalog of plugin-project-context (skills, rules, commands, agents)."
 ---
 
 # Help — ADRenaline Project Context
@@ -24,6 +24,7 @@ Keep the section headings, in this order: Plugin, Commands, Skills, Rules, then 
 - [**/context-index**](https://github.com/ADRenaline-Suite/plugin-project-context/blob/main/skills/maintain-context/references/index.md) — Project index (skill maintain-context): the entity of interest, the purpose when a source states it, and where to look next, including when the shape is not known yet.
 - [**/context-boundary**](https://github.com/ADRenaline-Suite/plugin-project-context/blob/main/skills/maintain-context/references/boundary.md) — Project boundary (skill maintain-context): what is inside, what is outside, and the external entities, with what was not observed left unfilled.
 - [**/context-slice**](https://github.com/ADRenaline-Suite/plugin-project-context/blob/main/skills/maintain-context/references/slice.md) — Context slice (skill maintain-context): one concern, such as how to run, conventions, modules, or gaps, where each fact cites its source.
+- [**/context-subject**](https://github.com/ADRenaline-Suite/plugin-project-context/blob/main/skills/maintain-context/references/subject.md) — Subject folder (skill maintain-context): one named project, with an entry file and a routes table copied from a file that states them, plus a catalog row, under `adrenaline/project-context/`.
 - [**/context-map**](https://github.com/ADRenaline-Suite/plugin-project-context/blob/main/skills/maintain-context/references/map.md) — Context map (skill maintain-context): the projects in one workspace and the relation that was observed between them, without merging their models.
 - [**/context-recommend**](https://github.com/ADRenaline-Suite/plugin-project-context/blob/main/skills/maintain-context/references/recommendation.md) — Plugin recommendation (skill maintain-context): which ADRenaline plugins match a signal that was read, left proposed.
 - [**/context-refresh**](https://github.com/ADRenaline-Suite/plugin-project-context/blob/main/skills/maintain-context/references/refresh.md) — Context refresh (skill maintain-context): the next snapshot of a slice whose source changed, and a drift note when a judgment is stale.
@@ -36,6 +37,10 @@ Keep the section headings, in this order: Plugin, Commands, Skills, Rules, then 
 
 - [**output-folder**](https://github.com/ADRenaline-Suite/plugin-project-context/blob/main/rules/output-folder.mdc) — Every file goes in `adrenaline/project-context/` (or in `outputDirs["plugin-project-context"]` of `.cursor/adrenaline.json`). The artifact follows the language of the request.
 - [**context-fidelity**](https://github.com/ADRenaline-Suite/plugin-project-context/blob/main/rules/context-fidelity.mdc) — An accepted fact cites the file it was read from. What was not read stays "not observed". A recommendation starts proposed. The session hook only marks drift.
+
+## Agents
+
+- [**plugin-project-context**](https://github.com/ADRenaline-Suite/plugin-project-context/blob/main/agents/plugin-project-context.md) — Use when the agent needs the current picture of a project before doing the work, including when the shape is unknown or several projects share a workspace.
 
 ## Hooks
 
@@ -50,7 +55,7 @@ Keep the section headings, in this order: Plugin, Commands, Skills, Rules, then 
 
 | Format | Description |
 | --- | --- |
-| `.md` | Index, boundary, slice, map, or recommendation. |
+| `.md` | Index, boundary, slice, map, recommendation, catalog, entry, or routes. The catalog stays at the output root. The entry and the routes file live in `<subject>/`. |
 | `STATUS.md` | State of each file. Columns stay `N`, `archivo`, `estado`, `sustituye`, `notas`. |
 | `ORIGIN.json` | Folder marker: `suite`, `plugin`, `repository`, `convention` `adr-001`. Not an `<NNN>` file. The index lists a folder only when this file was read |
 

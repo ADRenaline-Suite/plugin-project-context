@@ -4,7 +4,7 @@
 
 # Plugin recommendation
 
-Source: the suite catalog in `doc/arch/adr-003-profesiones-areas-catalogo.md` when that file is present. The names below are that catalog. There is no external standard for this list. A row is a recommendation, not an install.
+Source: the suite catalog in `adrenaline/software-architect/003-adr-profesiones-areas-catalogo.md` when that file is present. The names below are that catalog. There is no external standard for this list. A row is a recommendation, not an install.
 
 ## What it fixes
 

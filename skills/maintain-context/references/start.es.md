@@ -23,7 +23,7 @@ La primera foto en un paso: el índice, el límite, un corte por cada asunto que
 
 ## Plantilla
 
-Usa la plantilla de cada referencia nombrada arriba. No inventes otro tipo de archivo.
+Usa la plantilla de cada referencia nombrada arriba. No inventes otro tipo de archivo. No escribas una carpeta de asunto. `/context-subject` lo hace cuando la persona nombra el proyecto.
 
 ## Ejemplo
 

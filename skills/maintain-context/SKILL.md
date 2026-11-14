@@ -11,11 +11,11 @@ description: Records the current picture of a project. The first scan writes the
 
 Record a picture of the project that a later task can open without loading the whole repository. The picture is an index, a boundary, and short slices. Each accepted fact cites the file it was read from.
 
-Source: ISO/IEC/IEEE 42010:2022 (entity of interest and environment); Rozanski and Woods, *Software Systems Architecture*, 2nd ed. (2011), Context viewpoint; C4 level 1 and the system landscape (https://c4model.com/diagrams/system-context); Evans, *Domain-Driven Design* (2003), bounded context and context map; Martraire, *Living Documentation* (2019), one source of truth and a new published snapshot. Suite plugin names come from `doc/arch/adr-003-profesiones-areas-catalogo.md` when that file is in the workspace. They are not an external practice.
+Source: ISO/IEC/IEEE 42010:2022 (entity of interest and environment); Rozanski and Woods, *Software Systems Architecture*, 2nd ed. (2011), Context viewpoint; C4 level 1 and the system landscape (https://c4model.com/diagrams/system-context); Evans, *Domain-Driven Design* (2003), bounded context and context map; Martraire, *Living Documentation* (2019), one source of truth and a new published snapshot. Suite plugin names come from `adrenaline/software-architect/003-adr-profesiones-areas-catalogo.md` when that file is in the workspace. They are not an external practice.
 
 ## Before writing
 
-1. Read only the reference for this situation: [start](references/start.md), [index](references/index.md), [boundary](references/boundary.md), [slice](references/slice.md), [map](references/map.md), [recommendation](references/recommendation.md), or [refresh](references/refresh.md).
+1. Read only the reference for this situation: [start](references/start.md), [index](references/index.md), [boundary](references/boundary.md), [slice](references/slice.md), [map](references/map.md), [recommendation](references/recommendation.md), [subject](references/subject.md), or [refresh](references/refresh.md).
 2. A command names one reference. Write that situation only. `/context-start` is the first picture: the index, the boundary, each slice that has a source, the map, and the recommendation when a signal was read. It does not refresh.
 3. A request that asks for the picture of a project and names no command does the same as `/context-start`. Each file has its own `<NNN>`. A concern with no source, and a recommendation with no signal, are not files.
 4. Do not draw a diagram, write an ADR, write a domain model, write a reader-facing document, or copy another plugin's skill. Ask that plugin when the request is its artifact.
@@ -24,25 +24,25 @@ Source: ISO/IEC/IEEE 42010:2022 (entity of interest and environment); Rozanski a
 
 ## Language
 
-The instructions stay in English. Write the artifact in the language of the request. If the request names a language, use that one. Otherwise use the language the request is written in. Keep names the person already used. Translate the headings of the reference template and keep the same fields. The type in the file name stays the English piece id (`index`, `boundary`, `slice`, `map`, `recommendation`). `STATUS.md` columns stay `N`, `archivo`, `estado`, `sustituye`, `notas`. The reply uses that same language. The prompts in the reference are the English wording: show them in the language of the request and keep the command names.
+The instructions stay in English. Write the artifact in the language of the request. If the request names a language, use that one. Otherwise use the language the request is written in. Keep names the person already used. Translate the headings of the reference template and keep the same fields. The type in the file name stays the English piece id (`index`, `boundary`, `slice`, `map`, `recommendation`, `entry`, `routes`, `catalog`). `STATUS.md` columns stay `N`, `archivo`, `estado`, `sustituye`, `notas`. The reply uses that same language. The prompts in the reference are the English wording: show them in the language of the request and keep the command names.
 
 ## When a prerequisite is missing
 
-Three checks stop the delivery. Write no files for that piece. Reply with only this, in the language of the request:
+Four checks stop the delivery. Write no files for that piece. Reply with only this, in the language of the request:
 
 1. "Missing:" and the names that are missing.
 2. "In one message:" and the single prompt from the reference. Fill it with what the person already said. Where a value is missing, leave the gap (`#…`).
 3. "Or, in this order:" and the earlier commands that are still missing, in the order of the reference, each with its prompt. Omit this block if there is no earlier command.
 
-Those three are: a slice whose concern has no source that was read; a recommendation with no signal from [references/recommendation.md](references/recommendation.md); a refresh when the output folder has no `STATUS.md`.
+Those four are: a slice whose concern has no source that was read; a recommendation with no signal from [references/recommendation.md](references/recommendation.md); a subject when the person did not name the project ([references/subject.md](references/subject.md)); a refresh when the output folder has no `STATUS.md`.
 
 The index, the boundary, and the map do not stop. What was not read is the words "not observed". A hypothesis with no source stays `proposed`.
 
 ## Delivery
 
-The folder is `adrenaline/project-context/` at the project root. If `.cursor/adrenaline.json` has `outputDirs["plugin-project-context"]` set to a relative path, without `..` and not absolute, use that path. If the file, the key, or a valid path is missing, use `adrenaline/project-context/` and, in the last case, say so. If `adrenaline/project-context/` does not exist yet and `project-context/` at the project root already has this plugin's `ORIGIN.json` or `STATUS.md`, keep writing there and say so. Create the folder if it does not exist. Do not write outside it, except the one pointer sentence `/context-start` places in `AGENTS.md`.
+The folder is `adrenaline/project-context/` at the project root. If `.cursor/adrenaline.json` has `outputDirs["plugin-project-context"]` set to a relative path, without `..` and not absolute, use that path. If the file, the key, or a valid path is missing, use `adrenaline/project-context/` and, in the last case, say so. If `adrenaline/project-context/` does not exist yet and `project-context/` at the project root already has this plugin's `ORIGIN.json` or `STATUS.md`, keep writing there and say so. Create the folder if it does not exist. Do not write outside it, except the one pointer sentence `/context-start` places in `AGENTS.md`. The index, the catalog, and a file about the whole workspace stay at the output root. `<NNN>` is the next free number in the whole folder.
 
-The file is `<NNN>-<type>-<topic>.md`. `<NNN>` is the next free integer, three digits, and it is not reused. `<type>` is the English piece id.
+The file is `<NNN>-<type>-<topic>.md`. `<NNN>` is the next free integer, three digits, in the whole output folder, and it is not reused. `<type>` is the English piece id. The index, the catalog, and a file about the whole workspace stay at the output root. `/context-subject` puts the entry and the routes file for one named project in `<subject>/`. The `archivo` cell is `<subject>/<file>` for those two files, and the file name alone for the catalog (`adrenaline/software-architect/008-adr-asunto-subcarpeta.md`).
 
 Keep `<folder>/STATUS.md` with columns `N`, `archivo`, `estado`, `sustituye`, and `notas`.
 
@@ -62,7 +62,7 @@ If the topic already has a file:
 
 Before you close, evaluate this list and the `## Done` list in the reference for this situation. A command fixes the situation: use the reference that command names. Every item is true, or you fix the delivery in this turn. Do not leave a file that fails an item. Do not mark it `accepted` while an item fails. A template the reference names is applied and recorded under Assumed; the delivery uses the state that reference names. A prerequisite that still stops the delivery is not a failed list: follow "When a prerequisite is missing" and write no files for that piece.
 
-- A command other than `/context-start` writes only the situation it names. `/context-start` writes the first picture, and each file has its own `<NNN>`. It does not refresh.
+- A command other than `/context-start` writes only the situation it names. `/context-start` writes the first picture, and each file has its own `<NNN>`. It does not refresh and it does not open a subject folder. `/context-subject` writes, for each project the person named, the entry file and the routes file in that folder, and the catalog at the output root.
 - Files are only in the output folder, named as Delivery says. `<NNN>` is not reused. `STATUS.md` matches the files and the state this situation allows. A gap the reference leaves as `proposed` stays `proposed`.
 - `ORIGIN.json` is in the output folder. Its four fields match this plugin. It has no row in `STATUS.md`.
 - The artifact language matches the request. `STATUS.md` columns stay `N`, `archivo`, `estado`, `sustituye`, `notas`.

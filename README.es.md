@@ -14,7 +14,7 @@ El primer escaneo no arranca solo. El hook de la sesión solo marca deriva cuand
 
 Escribe `/context-start`. Deja la primera foto en `adrenaline/project-context/`: el índice, el límite, un corte por cada asunto que tenga fuente, el mapa y la recomendación cuando se leyó una señal. Un asunto sin fuente, y una recomendación sin señal, no son archivos. También escribe una frase en `AGENTS.md` en la raíz del proyecto, para que el agente abra el índice aceptado. Si esa frase ya está, el archivo se queda igual. Un propósito o una entidad externa que el repositorio no dice queda «no observado». No refresca.
 
-Las mismas piezas, una por vez, siguen siendo `/context-index`, `/context-boundary`, `/context-slice`, `/context-map` y `/context-recommend`.
+Las mismas piezas, una por vez, siguen siendo `/context-index`, `/context-boundary`, `/context-slice`, `/context-map` y `/context-recommend`. Un proyecto nombrado tiene su carpeta con `/context-subject`.
 
 El primer disparo y la actualización posterior están en [Orden de los commands](#orden-de-los-commands).
 
@@ -46,7 +46,9 @@ Portable, para cualquier agente que siga [Agent Skills](https://agentskills.io/s
 
 Cursor y Claude Code:
 
-- Ocho commands: `/context-help`, `/context-start` y uno por pieza. En Cursor, `/context-start`. En Claude Code, `/plugin-project-context:context-start`.
+- Nueve commands: `/context-help`, `/context-start`, `/context-subject` y uno por pieza. En Cursor, `/context-start`. En Claude Code, `/plugin-project-context:context-start`.
+
+- Un agente, `plugin-project-context`. Sigue los skills de este plugin y dice cuándo pedir otro plugin. El método se queda en el skill.
 
 Solo Cursor:
 
@@ -145,6 +147,10 @@ Escribe una fila por proyecto de este workspace y la relación que muestra un ar
 
 Escribe qué plugins de ADRenaline coinciden con una señal leída, como un OpenAPI o una dependencia de interfaz. La lista se queda en propuesta. Úsalo cuando quieras saber qué más instalar. No instala nada. Sin señal que coincida, no escribe nada.
 
+#### `/context-subject`
+
+Escribe una carpeta para un proyecto que la persona nombró. La carpeta lleva dos archivos: una entrada (ruta de código, puerto, cómo arranca, dependencias, y un rol solo cuando un archivo lo dice) y una tabla de rutas copiada del archivo de rutas o de API. Un catálogo en `adrenaline/project-context/` dice qué carpeta abrir para una ruta de código. Úsalo cuando ese proyecto deba quedar aparte. No abre una carpeta por cada manifiesto. Lo que no se leyó queda «no observado». No escribe un manual de arquitectura ni una práctica de pruebas.
+
 #### `/context-refresh`
 
 Lee las fuentes que citan los cortes aceptados. Si una fuente cambió, escribe el siguiente archivo y marca el anterior como sustituido. Si el propósito, el límite o la recomendación quedaron viejos, marca la deriva y nombra el command que reescribe esa pieza. No inventa un propósito nuevo. Sin una foto previa, no escribe nada.
@@ -165,6 +171,7 @@ Lee las fuentes que citan los cortes aceptados. Si una fuente cambió, escribe e
 | `/context-slice` | Corte | [slice](skills/maintain-context/references/slice.es.md) |
 | `/context-map` | Mapa | [map](skills/maintain-context/references/map.es.md) |
 | `/context-recommend` | Recomendación | [recommendation](skills/maintain-context/references/recommendation.es.md) |
+| `/context-subject` | Asunto | [subject](skills/maintain-context/references/subject.es.md) |
 | `/context-refresh` | Refresco | [refresh](skills/maintain-context/references/refresh.es.md) |
 
 ## Salida
@@ -176,6 +183,9 @@ Lee las fuentes que citan los cortes aceptados. Si una fuente cambió, escribe e
 | `<NNN>-slice-<tema>.md` | Un asunto, cada hecho con su fuente |
 | `<NNN>-map-<tema>.md` | Proyectos y relaciones observadas |
 | `<NNN>-recommendation-<tema>.md` | Plugins de la suite ligados a una señal, `proposed` |
+| `<subject>/<NNN>-entry-<tema>.md` | Un proyecto nombrado: ruta de código, puerto, cómo arranca, dependencias, rol cuando un archivo lo dice |
+| `<subject>/<NNN>-routes-<tema>.md` | Rutas copiadas de un archivo de rutas o de API, o una fila de «no observado» |
+| `<NNN>-catalog-<tema>.md` | Ruta de código, carpeta y los dos archivos, para que una tarea posterior abra la carpeta correcta |
 | `STATUS.md` | `N`, `archivo`, `estado`, `sustituye`, `notas` |
 | `ORIGIN.json` | Marcador de la carpeta: `suite`, `plugin`, `repository`, `convention` `adr-001`. No es un archivo `<NNN>` |
 

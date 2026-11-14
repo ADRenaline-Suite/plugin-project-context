@@ -11,13 +11,13 @@ description: Deja la foto vigente de un proyecto. El primer escaneo escribe el �
 
 Deja una foto del proyecto que una tarea posterior pueda abrir sin cargar el repositorio entero. La foto es un índice, un límite y cortes cortos. Cada hecho aceptado cita el archivo del que se leyó.
 
-Fuente: ISO/IEC/IEEE 42010:2022 (entidad de interés y entorno); Rozanski y Woods, *Software Systems Architecture*, 2.ª ed. (2011), vista de contexto; C4 nivel 1 y el paisaje de sistemas (https://c4model.com/diagrams/system-context); Evans, *Domain-Driven Design* (2003), bounded context y context map; Martraire, *Living Documentation* (2019), una sola fuente de verdad y una instantánea nueva. Los nombres de plugins de la suite salen de `doc/arch/adr-003-profesiones-areas-catalogo.md` cuando ese archivo está en el workspace. No son una práctica externa.
+Fuente: ISO/IEC/IEEE 42010:2022 (entidad de interés y entorno); Rozanski y Woods, *Software Systems Architecture*, 2.ª ed. (2011), vista de contexto; C4 nivel 1 y el paisaje de sistemas (https://c4model.com/diagrams/system-context); Evans, *Domain-Driven Design* (2003), bounded context y context map; Martraire, *Living Documentation* (2019), una sola fuente de verdad y una instantánea nueva. Los nombres de plugins de la suite salen de `adrenaline/software-architect/003-adr-profesiones-areas-catalogo.md` cuando ese archivo está en el workspace. No son una práctica externa.
 
 El agente lee `SKILL.md`, no este archivo.
 
 ## Antes de escribir
 
-1. Lee solo la referencia de esta situación: [empezar](references/start.es.md), [índice](references/index.es.md), [límite](references/boundary.es.md), [corte](references/slice.es.md), [mapa](references/map.es.md), [recomendación](references/recommendation.es.md) o [refresco](references/refresh.es.md).
+1. Lee solo la referencia de esta situación: [empezar](references/start.es.md), [índice](references/index.es.md), [límite](references/boundary.es.md), [corte](references/slice.es.md), [mapa](references/map.es.md), [recomendación](references/recommendation.es.md), [asunto](references/subject.es.md) o [refresco](references/refresh.es.md).
 2. Un command nombra una referencia. Escribe solo esa situación. `/context-start` es la primera foto: el índice, el límite, cada corte que tenga fuente, el mapa y la recomendación cuando se leyó una señal. No refresca.
 3. Un pedido que pide la foto del proyecto y no nombra un command hace lo mismo que `/context-start`. Cada archivo tiene su `<NNN>`. Un asunto sin fuente, y una recomendación sin señal, no son archivos.
 4. No dibujes un diagrama, ni un ADR, ni un modelo de dominio, ni un documento para un lector, ni copies el skill de otro plugin. Pide ese plugin cuando el pedido es su artefacto.
@@ -26,23 +26,23 @@ El agente lee `SKILL.md`, no este archivo.
 
 ## Idioma
 
-Las instrucciones siguen en inglés. Escribe el artefacto en el idioma del pedido. Si el pedido nombra un idioma, usa ese. Si no, usa el idioma en el que está escrito el pedido. Conserva los nombres que la persona ya usó. Traduce los encabezados de la plantilla y mantén los mismos campos. El tipo del nombre sigue en inglés (`index`, `boundary`, `slice`, `map`, `recommendation`). Las columnas de `STATUS.md` siguen `N`, `archivo`, `estado`, `sustituye`, `notas`. La respuesta usa ese mismo idioma. Los prompts de la referencia están en inglés: muéstralos en el idioma del pedido y conserva el nombre del command.
+Las instrucciones siguen en inglés. Escribe el artefacto en el idioma del pedido. Si el pedido nombra un idioma, usa ese. Si no, usa el idioma en el que está escrito el pedido. Conserva los nombres que la persona ya usó. Traduce los encabezados de la plantilla y mantén los mismos campos. El tipo del nombre sigue en inglés (`index`, `boundary`, `slice`, `map`, `recommendation`, `entry`, `routes`, `catalog`). Las columnas de `STATUS.md` siguen `N`, `archivo`, `estado`, `sustituye`, `notas`. La respuesta usa ese mismo idioma. Los prompts de la referencia están en inglés: muéstralos en el idioma del pedido y conserva el nombre del command.
 
 ## Si falta un prerrequisito
 
-Tres comprobaciones detienen la entrega. No escribas archivos de esa pieza. Responde solo con esto, en el idioma del pedido:
+Cuatro comprobaciones detienen la entrega. No escribas archivos de esa pieza. Responde solo con esto, en el idioma del pedido:
 
 1. «Falta:» y los nombres que faltan.
 2. «En un mensaje:» y el único prompt de la referencia. Rellénalo con lo que la persona ya dijo. Donde falte un valor, deja el hueco (`#…`).
 3. «O, en este orden:» y los commands anteriores que siguen faltando, en el orden de la referencia, cada uno con su prompt. Omite este bloque si no hay command anterior.
 
-Esas tres son: un corte cuyo asunto no tiene una fuente leída; una recomendación sin señal de [references/recommendation.es.md](references/recommendation.es.md); un refresco cuando la carpeta de salida no tiene `STATUS.md`.
+Esas cuatro son: un corte cuyo asunto no tiene una fuente leída; una recomendación sin señal de [references/recommendation.es.md](references/recommendation.es.md); un asunto cuando la persona no nombró el proyecto ([references/subject.es.md](references/subject.es.md)); un refresco cuando la carpeta de salida no tiene `STATUS.md`.
 
 El índice, el límite y el mapa no se detienen. Lo que no se leyó son las palabras «no observado». Una hipótesis sin fuente se queda en `proposed`.
 
 ## Entrega
 
-La carpeta es `adrenaline/project-context/` en la raíz del proyecto. Si `.cursor/adrenaline.json` tiene `outputDirs["plugin-project-context"]` con una ruta relativa, sin `..` y no absoluta, usa esa ruta. Si falta el archivo, la clave o una ruta válida, usa `adrenaline/project-context/` y, en el último caso, dilo. Si `adrenaline/project-context/` aún no existe y `project-context/` en la raíz ya tiene el `ORIGIN.json` o el `STATUS.md` de este plugin, sigue escribiendo ahí y dilo. Crea la carpeta si no existe. No escribas fuera de ella, salvo la frase de apuntador que `/context-start` deja en `AGENTS.md`.
+La carpeta es `adrenaline/project-context/` en la raíz del proyecto. Si `.cursor/adrenaline.json` tiene `outputDirs["plugin-project-context"]` con una ruta relativa, sin `..` y no absoluta, usa esa ruta. Si falta el archivo, la clave o una ruta válida, usa `adrenaline/project-context/` y, en el último caso, dilo. Si `adrenaline/project-context/` aún no existe y `project-context/` en la raíz ya tiene el `ORIGIN.json` o el `STATUS.md` de este plugin, sigue escribiendo ahí y dilo. Crea la carpeta si no existe. No escribas fuera de ella, salvo la frase de apuntador que `/context-start` deja en `AGENTS.md`. El índice, el catálogo y un archivo de todo el workspace se quedan en la raíz de la salida. `/context-subject` pone la entrada y el archivo de rutas de un proyecto nombrado en `<asunto>/`. `<NNN>` sigue siendo el siguiente libre de toda la carpeta. La celda `archivo` es `<asunto>/<archivo>` para esos dos, y el nombre solo para el catálogo (`adrenaline/software-architect/008-adr-asunto-subcarpeta.md`).
 
 El archivo es `<NNN>-<tipo>-<tema>.md`. `<NNN>` es el siguiente entero libre, de tres dígitos, y no se reutiliza. `<tipo>` es el id inglés de la pieza.
 
@@ -64,7 +64,7 @@ Si el tema ya tiene un archivo:
 
 Antes de cerrar, evalúa esta lista y la lista `## Done` de la referencia de esta situación. Un command fija la situación: usa la referencia que ese command nombra. Cada ítem es cierto, o corriges la entrega en este turno. No dejes un archivo que falle un ítem. No lo marques `accepted` mientras un ítem falle. Una plantilla que la referencia nombra se aplica y se anota bajo Assumed; la entrega usa el estado que esa referencia nombra. Un prerrequisito que aún detiene la entrega no es una lista fallida: sigue «Si falta un prerrequisito» y no escribas archivos de esa pieza.
 
-- Un command distinto de `/context-start` escribe solo la situación que nombra. `/context-start` escribe la primera foto, y cada archivo tiene su `<NNN>`. No refresca.
+- Un command distinto de `/context-start` escribe solo la situación que nombra. `/context-start` escribe la primera foto, y cada archivo tiene su `<NNN>`. No refresca y no abre una carpeta de asunto. `/context-subject` escribe, por cada proyecto que la persona nombró, el archivo de entrada y el de rutas en esa carpeta, y el catálogo en la raíz de la salida.
 - Los archivos están solo en la carpeta de salida, con el nombre que dice Entrega. `<NNN>` no se reutiliza. `STATUS.md` coincide con los archivos y con el estado que esta situación permite. Un hueco que la referencia deja en `proposed` sigue en `proposed`.
 - `ORIGIN.json` está en la carpeta de salida. Sus cuatro campos coinciden con este plugin. No tiene fila en `STATUS.md`.
 - El idioma del artefacto coincide con el pedido. Las columnas de `STATUS.md` siguen `N`, `archivo`, `estado`, `sustituye`, `notas`.

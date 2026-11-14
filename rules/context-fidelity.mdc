@@ -11,7 +11,7 @@ A fact that is `accepted` cites a source that was read: a path, a manifest, a sc
 
 The index is short. A later task opens the accepted index and the one slice it needs. `/context-start` writes one pointer sentence into `AGENTS.md` so that task can find the index. It does not write a rule file.
 
-Several projects stay separate. The map records a relation only when a source shows it.
+Several projects stay separate. The map records a relation only when a source shows it. `/context-subject` writes one folder for a project the person named: an entry and a routes table, plus a catalog row at the output root. The port, the start command, a dependency, a role, a warning, and each route come from a file that was read. What was not read stays "not observed". It does not open a folder for every manifest. It does not write an architecture manual or a testing practice.
 
 A change is the next `<NNN>`. The previous row becomes `superseded`. Do not rewrite an `accepted` file unless the person asks to amend that same file.
 

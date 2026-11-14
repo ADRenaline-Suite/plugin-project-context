@@ -4,7 +4,7 @@
 
 # Recomendación de plugins
 
-Fuente: el catálogo de la suite en `doc/arch/adr-003-profesiones-areas-catalogo.md` cuando ese archivo está. Los nombres de abajo son ese catálogo. No hay una norma externa para esta lista. Una fila es una recomendación, no una instalación.
+Fuente: el catálogo de la suite en `adrenaline/software-architect/003-adr-profesiones-areas-catalogo.md` cuando ese archivo está. Los nombres de abajo son ese catálogo. No hay una norma externa para esta lista. Una fila es una recomendación, no una instalación.
 
 El agente lee `recommendation.md`, no este archivo.
 

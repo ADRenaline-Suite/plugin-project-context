@@ -21,7 +21,7 @@ No hay una norma única para «la carpeta de contexto de un agente». Cada decis
 - C4, nivel 1 (diagrama de contexto de sistema) y el diagrama de paisaje de sistemas. El nivel 1 es una caja, las personas y los sistemas externos, con la relación nombrada. El paisaje es la vista de varios sistemas. El interior (contenedores, componentes, código) no entra en esta foto. https://c4model.com/diagrams/system-context y https://c4model.com/diagrams
 - Eric Evans, *Domain-Driven Design* (2003), bounded context y context map. Cada modelo vale dentro de un límite explícito. Varios proyectos no comparten un lenguaje. El mapa anota la relación entre contextos (núcleo compartido, cliente/proveedor, conformista, capa anticorrupción, caminos separados, servicio abierto, lenguaje publicado) solo cuando esa relación se observa.
 - Cyrille Martraire, *Living Documentation* (2019). Una sola fuente de verdad. El hecho que ya vive en el código, la configuración o las pruebas se extrae de ahí. La copia publicada es una instantánea de solo lectura: corregirla es publicar otra versión. Un documento sin fuente deja de ser fiable en cuanto el proyecto cambia.
-- Catálogo de la suite: `doc/arch/adr-003-profesiones-areas-catalogo.md`. De ahí salen los nombres que se recomiendan. No es una práctica externa.
+- Catálogo de la suite: `adrenaline/software-architect/003-adr-profesiones-areas-catalogo.md`. De ahí salen los nombres que se recomiendan. No es una práctica externa.
 - Backstage, modelo de sistema (componente, sistema, relaciones `partOf` / `hasPart`). Referencia de catálogo para varios repositorios: el detalle se queda en el repo y el índice solo apunta. No sustituye a Evans ni a C4. https://github.com/backstage/backstage/blob/master/docs/features/software-catalog/system-model.md
 
 ## Qué hace la práctica
@@ -30,7 +30,7 @@ No hay una norma única para «la carpeta de contexto de un agente». Cada decis
 2. Cada hecho cita su fuente: ruta, manifiesto, script o salida de un comando, y cuándo se leyó. Sin fuente, el enunciado queda `proposed` y se llama hipótesis.
 3. El índice es corto. Los cortes (cómo se arranca, convenciones, módulos, huecos) van en archivos aparte. Una tarea posterior abre el índice y el corte que nombra, no el resto.
 4. Varios proyectos: un contexto por proyecto y un mapa de relaciones. No se mezclan los lenguajes. Si la relación no se observa, se anota «no observada». No se elige un patrón de Evans por parecido.
-5. Lo que cambia se publica como el siguiente `NNN`. El anterior pasa a `superseded`. Un `accepted` no se reescribe en el mismo archivo salvo que la persona lo pida. Sigue `doc/arch/adr-001-estado-numeros-inmutabilidad.md`.
+5. Lo que cambia se publica como el siguiente `NNN`. El anterior pasa a `superseded`. Un `accepted` no se reescribe en el mismo archivo salvo que la persona lo pida. Sigue `adrenaline/software-architect/001-adr-estado-numeros-inmutabilidad.md`.
 6. Lo extraíble (manifiestos, scripts, árbol que el corte cita) se puede volver a leer. El juicio (para qué es el proyecto, el límite, la recomendación) no se da por aceptado porque un proceso lo haya reescrito.
 
 ## Alcance previsto

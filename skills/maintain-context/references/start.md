@@ -21,7 +21,7 @@ The first picture in one step: the index, the boundary, a slice for each concern
 
 ## Template
 
-Use the template of each reference named above. Do not invent another kind of file.
+Use the template of each reference named above. Do not invent another kind of file. Do not write a subject folder. `/context-subject` does that when the person names the project.
 
 ## Example
 

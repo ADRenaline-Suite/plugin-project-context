@@ -1,9 +1,16 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+
+- One agent, `plugin-project-context`. It follows this plugin's skills and names when to ask another plugin. The method stays in the skill.
+
 ## [0.0.1] - 2026-10-30
 
 ### Added
 
+- `/context-subject` writes one folder for a project the person named. The folder holds an entry file and a routes table copied from a file that states them. A catalog at the output root maps each code path to that folder. `/context-start` does not open that folder.
 - The output folder keeps `ORIGIN.json` (`suite`, `plugin`, `repository`, `convention` `adr-001`). It is not an `<NNN>` file and it has no row in `STATUS.md`.
 - The index records a folder as suite output when that `ORIGIN.json` was read. A folder name alone is not that fact. A refresh publishes the next index when that set changes. The purpose stays as it was.
 - Index, boundary, slice, map, and recommendation for one project, for several projects in one workspace, or for a project whose shape is not known yet. Each accepted fact cites its source. A recommendation stays `proposed`.
