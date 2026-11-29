@@ -16,15 +16,16 @@ El nombre de la entidad de interés, el propósito cuando una fuente lo dice, qu
 
 1. Entidad de interés: el nombre que dice una fuente (un encabezado del README, el nombre de un manifiesto). Si ninguna fuente lo nombra, usa el nombre de la carpeta del repositorio y cita esa carpeta como fuente.
 2. Propósito: una frase copiada de una fuente. Si ninguna fuente lo dice, escribe «no observado». No lo infieras del nombre de la carpeta.
-3. Dónde mirar después: una fila por archivo que ya esté en esta carpeta de salida, incluido un archivo bajo `<subject>/` (`boundary`, `slice`, `map`, `recommendation`, `entry`, `routes`, `catalog`, y un `subject` anterior), con su `N` y su estado. Si no hay ninguno, escribe «no observado». El catálogo es el archivo que dice qué carpeta abrir para una ruta de código.
+3. Dónde mirar después: una fila por archivo vivo que ya esté en esta carpeta de salida, incluido un archivo bajo `<subject>/` (`boundary.md`, `slice-<asunto>.md`, `map.md`, `recommendation.md`, `<subject>/entry.md`, `<subject>/routes.md`, `catalog.md`). Nombra el archivo y su estado. Si no hay ninguno, escribe «no observado». `catalog.md` es el archivo que dice qué carpeta abrir para una ruta de código. El archivo es `index.md`. Corrígelo en el mismo sitio. No escribas un índice numerado.
 4. El apuntador es una frase. No crees un archivo de rule. Traduce la frase con el artefacto: «Lee el índice aceptado en adrenaline/project-context/ antes de cambiar este proyecto.» Si la carpeta de salida no es `adrenaline/project-context/`, nombra esa carpeta. `/context-start` escribe esa misma frase en `AGENTS.md`.
 5. No enumeres capas, contenedores ni un stack.
-6. Salida de la suite. Mira cada hijo directo de la raíz del proyecto, cada hijo directo de `adrenaline/` en esa raíz, y cada ruta de `outputDirs` en `.cursor/adrenaline.json`. Una ruta encontrada dos veces es una fila. No recorras ningún otro directorio. `adrenaline/` mismo no es una fila. Si esa carpeta contiene `ORIGIN.json`, léelo. Conserva una fila cuando `suite` es `ADRenaline-Suite` y están `plugin`, `repository` y `convention`. La fuente es ese `ORIGIN.json`. Esas rutas van en `sources:` de esta fila en `STATUS.md`. No copies los artefactos a este índice. No trates la carpeta como el producto. No instales el plugin porque la carpeta exista. Una carpeta sin `ORIGIN.json`, o con otros campos, no es una fila: no la infieras por el nombre. Si no se leyó un marcador, una fila dice «no observado».
+6. El archivo es `index.md`. Corrígelo en el mismo sitio. Un refresco puede actualizar «Dónde mirar después» y la salida de la suite. No reescribe el propósito: el skill añade `drift:` cuando esa fuente cambió.
+7. Salida de la suite. Mira cada hijo directo de la raíz del proyecto, cada hijo directo de `adrenaline/` en esa raíz, y cada ruta de `outputDirs` en `.cursor/adrenaline.json`. Una ruta encontrada dos veces es una fila. No recorras ningún otro directorio. `adrenaline/` mismo no es una fila. Si esa carpeta contiene `ORIGIN.json`, léelo. Conserva una fila cuando `suite` es `ADRenaline-Suite` y están `plugin`, `repository` y `convention`. La fuente es ese `ORIGIN.json`. Esas rutas van en `sources:` de esta fila en `STATUS.md`. No copies los artefactos a este índice. No trates la carpeta como el producto. No instales el plugin porque la carpeta exista. Una carpeta sin `ORIGIN.json`, o con otros campos, no es una fila: no la infieras por el nombre. Si no se leyó un marcador, una fila dice «no observado».
 
 ## Plantilla
 
 ```markdown
-# <NNN> — Índice
+# Índice
 
 - Estado: accepted | proposed
 - Entidad de interés: <nombre>

@@ -13,9 +13,9 @@ The first picture in one step: the index, the boundary, a slice for each concern
 ## How to do it
 
 1. Read the project. Decide which of `run`, `conventions`, `modules`, and `gaps` has a source that was read, and whether [recommendation.md](recommendation.md) has a signal.
-2. Write the files in this order. Each one takes the next free `<NNN>` and follows that reference: the index ([index.md](index.md)), the boundary ([boundary.md](boundary.md)), each slice that has a source ([slice.md](slice.md), in the order `run`, `conventions`, `modules`, `gaps`), the map ([map.md](map.md)), and the recommendation ([recommendation.md](recommendation.md)) when a signal was read.
-3. The index "Where to look next" names every other file this turn writes, with its `N` and state. Fill that table in this same delivery, before close.
-4. A concern with no source writes no file and uses no `<NNN>`. A recommendation with no signal writes no file. Say which ones were not written.
+2. Write the files in this order. Each one is the stable file in that reference, edited in place if it already exists: the index ([index.md](index.md)), the boundary ([boundary.md](boundary.md)), each slice that has a source ([slice.md](slice.md), in the order `run`, `conventions`, `modules`, `gaps`), the map ([map.md](map.md)), and the recommendation ([recommendation.md](recommendation.md)) when a signal was read.
+3. The index "Where to look next" names every other file this turn writes, with its path and state. Fill that table in this same delivery, before close.
+4. A concern with no source writes no file. A recommendation with no signal writes no file. Say which ones were not written.
 5. Write the pointer sentence from [index.md](index.md) into `AGENTS.md` at the project root, in the language of the artifact. If that sentence is already in the file, leave the file. If `AGENTS.md` is missing, create it with that sentence only. If it exists, append a blank line and the sentence at the end. Do not rewrite the rest of the file. Do not create a rule file.
 6. Stop. Do not refresh. The session hook does not do this step. It only marks drift after these files exist.
 
@@ -25,7 +25,7 @@ Use the template of each reference named above. Do not invent another kind of fi
 
 ## Example
 
-A repository whose `README.md` heading names the project and whose first paragraph states the purpose, with no other source. `/context-start` writes `001-index-<topic>.md` and `002-boundary-<topic>.md`, both `accepted`, and `003-map-<topic>.md` with one row and relation "not observed". The index names `002` and `003`. Suite output: not observed. No slice: none of the four concerns has a source. No recommendation: no signal was read.
+A repository whose `README.md` heading names the project and whose first paragraph states the purpose, with no other source. `/context-start` writes `index.md` and `boundary.md`, both `accepted`, and `map.md` with one row and relation "not observed". The index names `boundary.md` and `map.md`. Suite output: not observed. No slice: none of the four concerns has a source. No recommendation: no signal was read.
 
 ## Prerequisites
 
@@ -44,7 +44,7 @@ Write the index, the boundary, each slice that has a source, the map, and the re
 
 ## Done
 
-- The index, the boundary, and the map from this turn exist, each with its own `<NNN>`. The index names every other file this turn wrote.
+- The index, the boundary, and the map from this turn exist, each under its stable name. The index names every other file this turn wrote. No file is numbered.
 - A slice exists only for a concern whose source was read. A recommendation exists only when a signal was read, and its state is `proposed`.
 - No refresh was written. No purpose, external entity, or Evans relation was inferred.
 - `AGENTS.md` at the project root contains the pointer sentence once. The rest of that file was not rewritten. No rule file was written.

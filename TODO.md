@@ -20,7 +20,7 @@ No hay una norma única para «la carpeta de contexto de un agente». Cada decis
 - Nick Rozanski y Eoin Woods, *Software Systems Architecture*, 2.ª ed. (2011), Context viewpoint. La vista de contexto responde qué hace el sistema y qué no hace, dónde está el límite y con qué personas, sistemas y entidades externas se relaciona. El sistema se trata como caja cerrada. Sirve cuando el interior todavía no se conoce. https://www.viewpoints-and-perspectives.info/home/viewpoints/context/
 - C4, nivel 1 (diagrama de contexto de sistema) y el diagrama de paisaje de sistemas. El nivel 1 es una caja, las personas y los sistemas externos, con la relación nombrada. El paisaje es la vista de varios sistemas. El interior (contenedores, componentes, código) no entra en esta foto. https://c4model.com/diagrams/system-context y https://c4model.com/diagrams
 - Eric Evans, *Domain-Driven Design* (2003), bounded context y context map. Cada modelo vale dentro de un límite explícito. Varios proyectos no comparten un lenguaje. El mapa anota la relación entre contextos (núcleo compartido, cliente/proveedor, conformista, capa anticorrupción, caminos separados, servicio abierto, lenguaje publicado) solo cuando esa relación se observa.
-- Cyrille Martraire, *Living Documentation* (2019). Una sola fuente de verdad. El hecho que ya vive en el código, la configuración o las pruebas se extrae de ahí. La copia publicada es una instantánea de solo lectura: corregirla es publicar otra versión. Un documento sin fuente deja de ser fiable en cuanto el proyecto cambia.
+- Cyrille Martraire, *Living Documentation* (2019). Una sola fuente de verdad. El hecho que ya vive en el código, la configuración o las pruebas se extrae de ahí, con la ruta y la hora de lectura. La enmienda del 2026-11-21 en el ADR 1 corrige ese extracto en el mismo archivo: no es una decisión y no abre otro número. El historial queda en git. Un documento sin fuente deja de ser fiable en cuanto el proyecto cambia.
 - Catálogo de la suite: `adrenaline/software-architect/003-adr-profesiones-areas-catalogo.md`. De ahí salen los nombres que se recomiendan. No es una práctica externa.
 - Backstage, modelo de sistema (componente, sistema, relaciones `partOf` / `hasPart`). Referencia de catálogo para varios repositorios: el detalle se queda en el repo y el índice solo apunta. No sustituye a Evans ni a C4. https://github.com/backstage/backstage/blob/master/docs/features/software-catalog/system-model.md
 
@@ -30,7 +30,7 @@ No hay una norma única para «la carpeta de contexto de un agente». Cada decis
 2. Cada hecho cita su fuente: ruta, manifiesto, script o salida de un comando, y cuándo se leyó. Sin fuente, el enunciado queda `proposed` y se llama hipótesis.
 3. El índice es corto. Los cortes (cómo se arranca, convenciones, módulos, huecos) van en archivos aparte. Una tarea posterior abre el índice y el corte que nombra, no el resto.
 4. Varios proyectos: un contexto por proyecto y un mapa de relaciones. No se mezclan los lenguajes. Si la relación no se observa, se anota «no observada». No se elige un patrón de Evans por parecido.
-5. Lo que cambia se publica como el siguiente `NNN`. El anterior pasa a `superseded`. Un `accepted` no se reescribe en el mismo archivo salvo que la persona lo pida. Sigue `adrenaline/software-architect/001-adr-estado-numeros-inmutabilidad.md`.
+5. Lo extraíble se corrige en el mismo archivo. El nombre no lleva `NNN`. Lo fija la enmienda del 2026-11-21 en `adrenaline/software-architect/001-adr-estado-numeros-inmutabilidad.md`. El propósito, el límite y la recomendación no se reescriben en un refresco: si la fuente cambió, se anota `drift:`.
 6. Lo extraíble (manifiestos, scripts, árbol que el corte cita) se puede volver a leer. El juicio (para qué es el proyecto, el límite, la recomendación) no se da por aceptado porque un proceso lo haya reescrito.
 
 ## Alcance previsto
@@ -40,7 +40,7 @@ No hay una norma única para «la carpeta de contexto de un agente». Cada decis
 - Corte: un asunto (arranque, convenciones, módulos, huecos) con la fuente de cada hecho.
 - Mapa: varios proyectos del mismo workspace, uno por fila, con la relación observada.
 - Recomendación: plugins de ADRenaline-Suite cuya fila del ADR 3 coincide con una señal leída (un `package.json`, un OpenAPI, un pipeline). Cada fila trae la señal. El estado de partida es `proposed`.
-- Refresco: compara las fuentes citadas. Si no cambiaron, el archivo sigue. Si cambiaron, el siguiente `NNN` sustituye al corte afectado y el índice, si el índice los nombra.
+- Refresco: compara las fuentes citadas. Si no cambiaron, el archivo sigue. Si cambió un hecho extraído, se corrige ese mismo archivo y la hora de lectura. Si el propósito, el límite o la recomendación quedaron viejos, marca la deriva y nombra el command que reescribe esa pieza.
 
 ## Fuera de este plugin
 
@@ -80,12 +80,12 @@ Commands (oficio `context`). Cada uno remite al skill y nombra la referencia:
 - `/context-slice` — un corte con fuente.
 - `/context-map` — varios proyectos.
 - `/context-recommend` — plugins de la suite, con la señal.
-- `/context-refresh` — publica el siguiente `NNN` de lo que cambió.
+- `/context-refresh` — corrige en el mismo archivo el hecho cuya fuente cambió. El propósito, el límite y la recomendación quedan en `drift:`.
 
 Rules:
 
 - `rules/output-folder.mdc` — carpeta `adrenaline/project-context/`.
-- `rules/context-fidelity.mdc` — sin fuente no hay hecho aceptado; lo no leído queda «no observado»; no se dibuja, no se escribe el ADR, no se copia otro plugin; la recomendación nace `proposed`; un hook no acepta juicios; un `accepted` no se enmienda solo. Una carpeta es salida de la suite solo si se leyó su `ORIGIN.json`.
+- `rules/context-fidelity.mdc` — sin fuente no hay hecho aceptado; lo no leído queda «no observado»; no se dibuja, no se escribe el ADR, no se copia otro plugin; la recomendación nace `proposed`; un hook no acepta juicios; un hecho extraído se corrige en el mismo archivo; el propósito, el límite y la recomendación no se reescriben en un refresco. Una carpeta es salida de la suite solo si se leyó su `ORIGIN.json`.
 
 Hook, solo al implementar y solo en Cursor: un script que compara las rutas citadas por los cortes aceptados. Si una cambió, anota deriva en `STATUS.md` (`notas`). No escribe el corte nuevo. Claude Code no comparte ese archivo. El refresco portable es `/context-refresh`. El evento concreto se elige al implementar, con el esquema de hooks vigente. `afterFileEdit` sobre la propia carpeta `adrenaline/project-context/` no se usa: se realimentaría.
 
@@ -93,12 +93,10 @@ Hook, solo al implementar y solo en Cursor: un script que compara las rutas cita
 
 Carpeta por defecto: `adrenaline/project-context/` (o la de `.cursor/adrenaline.json`). Si `project-context/` en la raíz ya tiene la salida de este plugin, se sigue ahí.
 
-- `<NNN>-index-<tema>.md`
-- `<NNN>-boundary-<tema>.md`
-- `<NNN>-slice-<tema>.md`
-- `<NNN>-map-<tema>.md`
-- `<NNN>-recommendation-<tema>.md`
-- `STATUS.md`: `N`, `archivo`, `estado`, `sustituye`, `notas`. En `notas`, la deriva y las fuentes.
+- `index.md`, `boundary.md`, `map.md`, `catalog.md`, `recommendation.md`
+- `slice-<asunto>.md`
+- `<asunto>/entry.md`, `<asunto>/routes.md`
+- `STATUS.md`: `archivo`, `estado`, `notas`. En `notas`, la deriva y las fuentes. Sin `N` y sin `sustituye`.
 - `ORIGIN.json`: `suite`, `plugin`, `repository`, `convention` `adr-001`. Sin fila en `STATUS.md`. El índice lista esa carpeta solo cuando el archivo se leyó.
 
 El texto sigue el idioma del pedido. El tipo del nombre sigue en inglés.

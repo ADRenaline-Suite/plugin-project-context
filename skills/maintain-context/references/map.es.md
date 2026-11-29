@@ -22,7 +22,7 @@ Qué proyectos hay en este workspace y la relación que muestra una fuente entre
 ## Plantilla
 
 ```markdown
-# <NNN> — Mapa
+# Mapa
 
 - Estado: accepted | proposed
 - Leído: <yyyy-MM-ddTHH:mm:ssZ>

@@ -23,7 +23,7 @@ Qué entra en la entidad de interés, qué queda fuera y qué entidades externas
 ## Plantilla
 
 ```markdown
-# <NNN> — Límite
+# Límite
 
 - Estado: accepted | proposed
 - Entidad de interés: <nombre>

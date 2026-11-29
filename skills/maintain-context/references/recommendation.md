@@ -17,6 +17,7 @@ Which ADRenaline plugins match a signal that was read, and the path of that sign
 3. The state of the file is `proposed`. Do not mark it `accepted` unless the user says these plugins are the ones to follow. That acceptance amends the same file only when the user asks to amend it.
 4. Do not install, clone, or copy a plugin. Do not write its skill into this project.
 5. `notas`: `sources: <path>, <path>; read: <yyyy-MM-ddTHH:mm:ssZ>`. No `|` inside `notas`.
+6. The file is `recommendation.md`. Edit it in place. A refresh does not rewrite it: the skill appends `drift:` when a cited source changed.
 
 ## Signals
 
@@ -52,7 +53,7 @@ Which ADRenaline plugins match a signal that was read, and the path of that sign
 ## Template
 
 ```markdown
-# <NNN> — Recommendation
+# Recommendation
 
 - State: proposed
 - Read: <yyyy-MM-ddTHH:mm:ssZ>
@@ -76,7 +77,7 @@ State: `proposed`. One row: `plugin-apis`, signal `openapi.yaml`, source `openap
 
 ## Prerequisites
 
-- **Signal.** At least one row of the table matched a file read in this turn. If none matched, write nothing for this piece.
+- **Signal.** At least one row of the table matched a file read in this turn. If none matched, skip this piece and deliver the rest. Do not stop the index.
 
 ## Prompts
 

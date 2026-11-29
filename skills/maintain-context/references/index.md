@@ -14,15 +14,16 @@ The name of the entity of interest, the purpose when a source states it, which l
 
 1. Entity of interest: the name a source states (a README heading, a manifest name). If no source names it, use the repository folder name and cite that folder as the source.
 2. Purpose: one sentence copied from a source. If no source states it, write "not observed". Do not infer it from the folder name.
-3. Where to look next: one row per file already in this output folder, including a file under `<subject>/` (`boundary`, `slice`, `map`, `recommendation`, `entry`, `routes`, `catalog`, and an older `subject`), with its `N` and state. If none exist, write "not observed". The catalog is the file that says which folder to open for a code path.
+3. Where to look next: one row per living file already in this output folder, including a file under `<subject>/` (`boundary.md`, `slice-<concern>.md`, `map.md`, `recommendation.md`, `<subject>/entry.md`, `<subject>/routes.md`, `catalog.md`). Name the file and its state. If none exist, write "not observed". `catalog.md` is the file that says which folder to open for a code path. The file is `index.md`. Edit it in place. Do not write a numbered index.
 4. The pointer is one sentence. Do not create a rule file. Translate the sentence with the artifact: "Read the accepted index in adrenaline/project-context/ before changing this project." When the output folder is not `adrenaline/project-context/`, name that folder instead. `/context-start` writes this same sentence into `AGENTS.md`.
 5. Do not list layers, containers, or a stack.
-6. Suite output. Look at each direct child of the project root, at each direct child of `adrenaline/` at that root, and at each path in `.cursor/adrenaline.json` under `outputDirs`. A path found twice is one row. Do not walk any other directory. `adrenaline/` itself is not a row. If that folder contains `ORIGIN.json`, read it. Keep a row when `suite` is `ADRenaline-Suite` and `plugin`, `repository`, and `convention` are present. The source is that `ORIGIN.json`. List those paths in `sources:` of this row in `STATUS.md`. Do not copy the artifacts into this index. Do not treat the folder as the product. Do not install the plugin because the folder exists. A folder with no `ORIGIN.json`, or with other fields, is not a row: do not infer it from the folder name. If no marker was read, one row says "not observed".
+6. The file is `index.md`. Edit it in place. A refresh may update "Where to look next" and suite output. It does not rewrite the purpose: the skill appends `drift:` when that source changed.
+7. Suite output. Look at each direct child of the project root, at each direct child of `adrenaline/` at that root, and at each path in `.cursor/adrenaline.json` under `outputDirs`. A path found twice is one row. Do not walk any other directory. `adrenaline/` itself is not a row. If that folder contains `ORIGIN.json`, read it. Keep a row when `suite` is `ADRenaline-Suite` and `plugin`, `repository`, and `convention` are present. The source is that `ORIGIN.json`. List those paths in `sources:` of this row in `STATUS.md`. Do not copy the artifacts into this index. Do not treat the folder as the product. Do not install the plugin because the folder exists. A folder with no `ORIGIN.json`, or with other fields, is not a row: do not infer it from the folder name. If no marker was read, one row says "not observed".
 
 ## Template
 
 ```markdown
-# <NNN> — Index
+# Index
 
 - State: accepted | proposed
 - Entity of interest: <name>

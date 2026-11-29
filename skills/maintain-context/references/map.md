@@ -16,11 +16,12 @@ Which projects are in this workspace, and the relation a source shows between th
 2. Relation: a word the source uses. The allowed observed words are `shared-kernel`, `customer-supplier`, `conformist`, `anticorruption-layer`, `separate-ways`, `open-host-service`, `published-language`, and `part-of`. Use one only when a source names that relation or shows it (a submodule, a path dependency, a document that says it). Otherwise write "not observed". Do not pick a word by resemblance.
 3. Each project keeps its own `adrenaline/project-context/` when that project is a separate repository. This file only points at the path.
 4. Do not write one shared language for all rows.
+5. The file is `map.md`. Edit it in place. Do not write a numbered map.
 
 ## Template
 
 ```markdown
-# <NNN> — Map
+# Map
 
 - State: accepted | proposed
 - Read: <yyyy-MM-ddTHH:mm:ssZ>

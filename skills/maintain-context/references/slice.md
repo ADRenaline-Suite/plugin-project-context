@@ -12,7 +12,7 @@ One concern: how to run, conventions, modules, or gaps. Each fact cites its sour
 
 ## How to do it
 
-1. Pick one concern. The file name topic is that concern (`run`, `conventions`, `modules`, `gaps`, or the name the person used).
+1. Pick one concern. The file is `slice-<concern>.md` (`run`, `conventions`, `modules`, `gaps`, or the name the person used). Edit it in place. Do not write a numbered slice.
 2. Read the files that hold the concern. One row per fact: the fact, the relative path, and the read time.
 3. A statement with no source goes under Hypothesis and the state is `proposed`. Do not move it into Facts.
 4. `STATUS.md` `notas` for this row: `sources: <path>, <path>; read: <yyyy-MM-ddTHH:mm:ssZ>`. No `|` inside `notas`.
@@ -22,7 +22,7 @@ One concern: how to run, conventions, modules, or gaps. Each fact cites its sour
 ## Template
 
 ```markdown
-# <NNN> — <concern>
+# <concern>
 
 - State: accepted | proposed
 - Concern: <run | conventions | modules | gaps | name>
@@ -49,7 +49,7 @@ State: `accepted`. Concern: `run`. Fact: the test script is `vitest`, source `pa
 
 ## Prerequisites
 
-- **Source.** A file that was read and states the fact. If the concern has no such file, write nothing for this piece.
+- **Source.** A file that was read and states the fact. If the concern has no such file, write the slice and mark each fact "not observed". Do not stop the index.
 
 ## Prompts
 

@@ -1,20 +1,12 @@
 ---
-description: Folder where this plugin writes the project picture
-alwaysApply: true
+description: Folder where this plugin writes
+alwaysApply: false
 ---
 
 # Output folder
 
-Every file this plugin creates goes in `adrenaline/project-context/` at the project root.
+Write under `adrenaline/project-context/` (or `outputDirs["plugin-project-context"]` in `.cursor/adrenaline.json`). Create it if missing. Do not write elsewhere.
 
-If `.cursor/adrenaline.json` exists and `outputDirs["plugin-project-context"]` holds a path, use that path. The path is relative to the project root, with no `..` and not absolute. If it is not valid, use `adrenaline/project-context/` and say so.
+On first write, keep `STATUS.md` and `ORIGIN.json` (suite `ADRenaline-Suite`, plugin `plugin-project-context`, convention `adr-001`). Artifact language follows the request; type ids in file names stay English.
 
-If `adrenaline/project-context/` does not exist yet and `project-context/` at the project root already has this plugin's `ORIGIN.json` or `STATUS.md`, keep writing there and say so.
-
-Create the folder if it does not exist. Do not write anywhere else. Do not write `.cursor/rules`, an agents folder, commands, or skills. `/context-start` may add one pointer sentence to `AGENTS.md` at the project root. It does not rewrite the rest of that file.
-
-The index, the catalog, and a file about the whole workspace stay at this folder's root. `/context-subject` puts the entry and the routes file for one named project in `<subject>/`. `<NNN>` is the next free number in the whole output folder. The `archivo` cell is `<subject>/<file>` for those two files, and the file name alone for the catalog. This is `adrenaline/software-architect/008-adr-asunto-subcarpeta.md`. The catalog says which folder to open for a code path. It does not copy another plugin's artifact. `/context-start` does not open a subject folder.
-
-Write the artifact in the language of the request. If the request names a language, use that one. Otherwise use the language the request is written in. Keep names the person already used. The type in the file name stays the English piece id. `STATUS.md` columns stay `N`, `archivo`, `estado`, `sustituye`, `notas`.
-
-Keep `ORIGIN.json` in that folder, beside `STATUS.md`. The fields are `suite` `ADRenaline-Suite`, `plugin` `plugin-project-context`, `repository` `https://github.com/ADRenaline-Suite/plugin-project-context`, and `convention` `adr-001`. It is not an `<NNN>` file and it has no row in `STATUS.md`. Write it when the folder is created, and again only if it is missing or a field differs. The marker names the folder. It does not say that each file inside is unchanged.
+File names have no NNN. Same file is edited in place. Do not write .cursor/rules.

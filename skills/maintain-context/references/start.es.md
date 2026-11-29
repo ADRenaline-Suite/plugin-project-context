@@ -15,9 +15,9 @@ La primera foto en un paso: el índice, el límite, un corte por cada asunto que
 ## Cómo hacerlo
 
 1. Lee el proyecto. Decide cuál de `run`, `conventions`, `modules` y `gaps` tiene una fuente leída, y si [recommendation.es.md](recommendation.es.md) tiene una señal.
-2. Escribe los archivos en este orden. Cada uno toma el siguiente `<NNN>` libre y sigue esa referencia: el índice ([index.es.md](index.es.md)), el límite ([boundary.es.md](boundary.es.md)), cada corte que tenga fuente ([slice.es.md](slice.es.md), en el orden `run`, `conventions`, `modules`, `gaps`), el mapa ([map.es.md](map.es.md)) y la recomendación ([recommendation.es.md](recommendation.es.md)) cuando se leyó una señal.
-3. «Dónde mirar después» del índice nombra cada otro archivo que este turno escribe, con su `N` y su estado. Llena esa tabla en la misma entrega, antes de cerrar.
-4. Un asunto sin fuente no escribe archivo y no gasta `<NNN>`. Una recomendación sin señal no escribe archivo. Di cuáles no se escribieron.
+2. Escribe los archivos en este orden. Cada uno es el archivo fijo de esa referencia, y se corrige en el mismo sitio si ya existe: el índice ([index.es.md](index.es.md)), el límite ([boundary.es.md](boundary.es.md)), cada corte que tenga fuente ([slice.es.md](slice.es.md), en el orden `run`, `conventions`, `modules`, `gaps`), el mapa ([map.es.md](map.es.md)) y la recomendación ([recommendation.es.md](recommendation.es.md)) cuando se leyó una señal.
+3. «Dónde mirar después» del índice nombra cada otro archivo que este turno escribe, con su ruta y su estado. Llena esa tabla en la misma entrega, antes de cerrar.
+4. Un asunto sin fuente no escribe archivo. Una recomendación sin señal no escribe archivo. Di cuáles no se escribieron.
 5. Escribe la frase de apuntador de [index.es.md](index.es.md) en `AGENTS.md` en la raíz del proyecto, en el idioma del artefacto. Si esa frase ya está en el archivo, déjalo. Si falta `AGENTS.md`, créalo solo con esa frase. Si existe, añade una línea en blanco y la frase al final. No reescribas el resto del archivo. No crees un archivo de rule.
 6. Detente. No refresques. El hook de la sesión no hace este paso. Solo marca deriva cuando estos archivos ya existen.
 
@@ -27,7 +27,7 @@ Usa la plantilla de cada referencia nombrada arriba. No inventes otro tipo de ar
 
 ## Ejemplo
 
-Un repositorio cuyo encabezado de `README.md` nombra el proyecto y cuyo primer párrafo dice el propósito, sin otra fuente. `/context-start` escribe `001-index-<tema>.md` y `002-boundary-<tema>.md`, los dos `accepted`, y `003-map-<tema>.md` con una fila y relación «no observado». El índice nombra `002` y `003`. Salida de la suite: no observado. Sin corte: ninguno de los cuatro asuntos tiene fuente. Sin recomendación: no se leyó una señal.
+Un repositorio cuyo encabezado de `README.md` nombra el proyecto y cuyo primer párrafo dice el propósito, sin otra fuente. `/context-start` escribe `index.md` y `boundary.md`, los dos `accepted`, y `map.md` con una fila y relación «no observado». El índice nombra `boundary.md` y `map.md`. Salida de la suite: no observado. Sin corte: ninguno de los cuatro asuntos tiene fuente. Sin recomendación: no se leyó una señal.
 
 ## Prerrequisitos
 
@@ -46,7 +46,7 @@ Write the index, the boundary, each slice that has a source, the map, and the re
 
 ## Terminado
 
-- Existen el índice, el límite y el mapa de este turno, cada uno con su `<NNN>`. El índice nombra cada otro archivo que este turno escribió.
+- Existen el índice, el límite y el mapa de este turno, cada uno con su nombre fijo. El índice nombra cada otro archivo que este turno escribió. Ningún archivo está numerado.
 - Un corte existe solo para un asunto cuya fuente se leyó. Una recomendación existe solo cuando se leyó una señal, y su estado es `proposed`.
 - No se escribió un refresco. No se infirió un propósito, una entidad externa ni una relación de Evans.
 - `AGENTS.md` en la raíz del proyecto contiene la frase de apuntador una vez. El resto de ese archivo no se reescribió. No se escribió un archivo de rule.

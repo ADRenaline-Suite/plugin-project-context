@@ -52,11 +52,23 @@ try {
 
     for ($i = 0; $i -lt $lines.Count; $i++) {
         $line = $lines[$i]
-        if ($line -notmatch '^\|\s*\d+\s*\|') { continue }
-        $cells = $line.Split("|")
-        if ($cells.Count -lt 6) { continue }
-        $state = $cells[3].Trim()
-        $notes = $cells[5].Trim()
+        if ($line -notmatch '^\|') { continue }
+        $cells = @($line.Split("|"))
+        $stateIndex = -1
+        $notesIndex = -1
+        # Living row: | archivo | estado | notas |
+        if ($cells.Count -eq 5 -and $cells[2].Trim() -match '^(accepted|proposed|deprecated)$') {
+            $stateIndex = 2
+            $notesIndex = 3
+        }
+        # Legacy numbered row: | N | archivo | estado | sustituye | notas |
+        elseif ($cells.Count -ge 7 -and $cells[1].Trim() -match '^\d+$' -and $cells[3].Trim() -match '^(accepted|proposed|deprecated|superseded)$') {
+            $stateIndex = 3
+            $notesIndex = 5
+        }
+        else { continue }
+        $state = $cells[$stateIndex].Trim()
+        $notes = $cells[$notesIndex].Trim()
         if ($state -ne "accepted") { continue }
         if ($notes -notmatch 'sources:\s*([^;]+)') { continue }
         if ($notes -notmatch 'read:\s*(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z)') { continue }
@@ -92,7 +104,7 @@ try {
         } else {
             $notes = "$notes; drift: $driftText"
         }
-        $cells[5] = " $notes "
+        $cells[$notesIndex] = " $notes "
         $lines[$i] = ($cells -join "|")
         $changed = $true
     }

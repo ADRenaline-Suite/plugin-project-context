@@ -17,11 +17,12 @@ What is inside the entity of interest, what is outside, and which external entit
 3. External entities: people and systems a source names, with the relation in the source's words. One row per entity. No row when none was named; the section says "not observed".
 4. Do not open the box. Do not name containers, databases, or protocols that a source did not name.
 5. Do not draw. A diagram is asked of `plugin-uml-diagrams`. An architecture description is asked of `plugin-software-architect`.
+6. The file is `boundary.md`. Edit it in place. A refresh does not rewrite it: the skill appends `drift:` when a cited source changed.
 
 ## Template
 
 ```markdown
-# <NNN> — Boundary
+# Boundary
 
 - State: accepted | proposed
 - Entity of interest: <name>

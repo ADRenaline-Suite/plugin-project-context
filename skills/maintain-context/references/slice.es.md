@@ -14,7 +14,7 @@ Un asunto: cómo se arranca, convenciones, módulos o huecos. Cada hecho cita su
 
 ## Cómo hacerlo
 
-1. Elige un asunto. El tema del nombre de archivo es ese asunto (`run`, `conventions`, `modules`, `gaps`, o el nombre que usó la persona).
+1. Elige un asunto. El archivo es `slice-<asunto>.md` (`run`, `conventions`, `modules`, `gaps`, o el nombre que usó la persona). Corrígelo en el mismo sitio. No escribas un corte numerado.
 2. Lee los archivos que contienen el asunto. Una fila por hecho: el hecho, la ruta relativa y el momento de lectura.
 3. Un enunciado sin fuente va bajo Hipótesis y el estado es `proposed`. No lo pases a Hechos.
 4. `notas` de esta fila en `STATUS.md`: `sources: <ruta>, <ruta>; read: <yyyy-MM-ddTHH:mm:ssZ>`. Sin `|` dentro de `notas`.
@@ -24,7 +24,7 @@ Un asunto: cómo se arranca, convenciones, módulos o huecos. Cada hecho cita su
 ## Plantilla
 
 ```markdown
-# <NNN> — <asunto>
+# <asunto>
 
 - Estado: accepted | proposed
 - Asunto: <run | conventions | modules | gaps | nombre>
@@ -51,7 +51,7 @@ Estado: `accepted`. Asunto: `run`. Hecho: el script de prueba es `vitest`, fuent
 
 ## Prerrequisitos
 
-- **Fuente.** Un archivo que se leyó y dice el hecho. Si el asunto no tiene ese archivo, no escribas nada de esta pieza.
+- **Fuente.** Un archivo que se leyó y dice el hecho. Si el asunto no tiene ese archivo, escribe el corte y marca cada dato «no observado». No detengas el índice.
 
 ## Prompts
 

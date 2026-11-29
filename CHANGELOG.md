@@ -1,3 +1,8 @@
+## Unreleased
+
+### Changed
+
+- Token budget (ADR 012): only critical rules stay `alwaysApply: true`. `finish-the-task`, `output-folder`, and craft rules are Agent decides. Help catalogs include a Token budget section.
 # Changelog
 
 ## [Unreleased]
@@ -5,6 +10,11 @@
 ### Added
 
 - One agent, `plugin-project-context`. It follows this plugin's skills and names when to ask another plugin. The method stays in the skill.
+
+### Changed
+- A missing input no longer stops the task. The plugin reads the project and creates that input from the request and its practice, in the same turn.
+
+- A context file has a stable name and is edited in place. There is no `<NNN>` and no `superseded` row. `STATUS.md` columns are `archivo`, `estado`, `notas`. A refresh corrects an extracted fact in the same file. The index purpose, the boundary, and the recommendation stay, with `drift:` when their source changed. This follows the 2026-11-21 amendment of ADR 1.
 
 ## [0.0.1] - 2026-10-30
 
@@ -18,6 +28,7 @@
 - `/context-refresh` publishes the next snapshot when a slice source changed, and marks drift when a judgment is stale. A Cursor `sessionStart` hook and a Claude Code `SessionStart` hook write that drift note and do not publish a snapshot.
 
 ### Changed
+- A missing input no longer stops the task. The plugin reads the project and creates that input from the request and its practice, in the same turn.
 
 - A new output folder is `adrenaline/project-context/`. An existing `project-context/` at the project root keeps receiving files. `outputDirs` still wins. The index also reads `ORIGIN.json` in each direct child of `adrenaline/`.
 - `/context-start` writes the first picture: the index, the boundary, each slice that has a source, the map, and the recommendation when a signal was read. A slice with no source and a recommendation with no signal are not files. It does not refresh.

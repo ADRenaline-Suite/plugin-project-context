@@ -20,14 +20,14 @@ Keep the section headings, in this order: Plugin, Commands, Skills, Rules, then 
 ## Commands
 
 - [**/context-help**](https://github.com/ADRenaline-Suite/plugin-project-context/blob/main/README.md) — This help (one-line catalog of the plugin).
-- [**/context-start**](https://github.com/ADRenaline-Suite/plugin-project-context/blob/main/skills/maintain-context/references/start.md) — First picture (skill maintain-context): the index, the boundary, each slice that has a source, the map, and the recommendation when a signal was read. It writes one pointer sentence into AGENTS.md. It does not refresh.
+- [**/context-start**](https://github.com/ADRenaline-Suite/plugin-project-context/blob/main/skills/maintain-context/references/start.md) — ⚠️ HEAVY — First picture (skill maintain-context): the index, the boundary, each slice that has a source, the map, and the recommendation when a signal was read. It writes one pointer sentence into AGENTS.md. It does not refresh.
 - [**/context-index**](https://github.com/ADRenaline-Suite/plugin-project-context/blob/main/skills/maintain-context/references/index.md) — Project index (skill maintain-context): the entity of interest, the purpose when a source states it, and where to look next, including when the shape is not known yet.
 - [**/context-boundary**](https://github.com/ADRenaline-Suite/plugin-project-context/blob/main/skills/maintain-context/references/boundary.md) — Project boundary (skill maintain-context): what is inside, what is outside, and the external entities, with what was not observed left unfilled.
 - [**/context-slice**](https://github.com/ADRenaline-Suite/plugin-project-context/blob/main/skills/maintain-context/references/slice.md) — Context slice (skill maintain-context): one concern, such as how to run, conventions, modules, or gaps, where each fact cites its source.
 - [**/context-subject**](https://github.com/ADRenaline-Suite/plugin-project-context/blob/main/skills/maintain-context/references/subject.md) — Subject folder (skill maintain-context): one named project, with an entry file and a routes table copied from a file that states them, plus a catalog row, under `adrenaline/project-context/`.
 - [**/context-map**](https://github.com/ADRenaline-Suite/plugin-project-context/blob/main/skills/maintain-context/references/map.md) — Context map (skill maintain-context): the projects in one workspace and the relation that was observed between them, without merging their models.
 - [**/context-recommend**](https://github.com/ADRenaline-Suite/plugin-project-context/blob/main/skills/maintain-context/references/recommendation.md) — Plugin recommendation (skill maintain-context): which ADRenaline plugins match a signal that was read, left proposed.
-- [**/context-refresh**](https://github.com/ADRenaline-Suite/plugin-project-context/blob/main/skills/maintain-context/references/refresh.md) — Context refresh (skill maintain-context): the next snapshot of a slice whose source changed, and a drift note when a judgment is stale.
+- [**/context-refresh**](https://github.com/ADRenaline-Suite/plugin-project-context/blob/main/skills/maintain-context/references/refresh.md) — ⚠️ HEAVY — Context refresh (skill maintain-context): the next snapshot of a slice whose source changed, and a drift note when a judgment is stale.
 
 ## Skills
 
@@ -35,8 +35,11 @@ Keep the section headings, in this order: Plugin, Commands, Skills, Rules, then 
 
 ## Rules
 
-- [**output-folder**](https://github.com/ADRenaline-Suite/plugin-project-context/blob/main/rules/output-folder.mdc) — Every file goes in `adrenaline/project-context/` (or in `outputDirs["plugin-project-context"]` of `.cursor/adrenaline.json`). The artifact follows the language of the request.
-- [**context-fidelity**](https://github.com/ADRenaline-Suite/plugin-project-context/blob/main/rules/context-fidelity.mdc) — An accepted fact cites the file it was read from. What was not read stays "not observed". A recommendation starts proposed. The session hook only marks drift.
+
+- [**output-folder**](https://github.com/ADRenaline-Suite/plugin-project-context/blob/main/rules/output-folder.mdc) — Agent decides. Every file goes in `adrenaline/project-context/` (or outputDirs["plugin-project-context"] in .cursor/adrenaline.json).
+- [**finish-the-task**](https://github.com/ADRenaline-Suite/plugin-project-context/blob/main/rules/finish-the-task.mdc) — Agent decides. Finish the task. A missing input is created from the project and the practice. Plugins do not stop each other.
+
+- [**context-fidelity**](https://github.com/ADRenaline-Suite/plugin-project-context/blob/main/rules/context-fidelity.mdc) — Agent decides. An accepted fact cites the file it was read from. What was not read stays "not observed". A recommendation starts proposed. The session hook only marks drift.
 
 ## Agents
 
@@ -47,17 +50,24 @@ Keep the section headings, in this order: Plugin, Commands, Skills, Rules, then 
 - [**sessionStart**](https://github.com/ADRenaline-Suite/plugin-project-context/blob/main/hooks/cursor-hooks.json) — Cursor: compares the paths cited by accepted rows and, when one is newer, writes `drift:` in `STATUS.md` notes. It does not publish a snapshot and it does not change the state.
 - [**SessionStart**](https://github.com/ADRenaline-Suite/plugin-project-context/blob/main/hooks/claude-hooks.json) — Claude Code: the same drift note, with its own hook file. The portable republish is `/context-refresh`.
 
+## Token budget
+
+- **FIXED-TAX** — This plugin: `0` tokens from `alwaysApply: true` rules (unless noted below). Suite target: under ~1500 tokens/turn across installed plugins. See `adrenaline/software-architect/012-adr-presupuesto-contexto-tokens.md`.
+- Rules listed above are **Agent decides** (`alwaysApply: false`) unless a line says **Always**.
+- **⚠️ HEAVY** — Prefer a dedicated chat for large references or multi-file design/architecture/context refreshes. Do not mix with unrelated implementation.
+- Skills and subagents do not inject their full body every turn; cost appears when they are used.
+
 ## Output
 
 - Repository: [**ADRenaline Project Context**](https://github.com/ADRenaline-Suite/plugin-project-context).
 - Folder: `adrenaline/project-context/` (override via `.cursor/adrenaline.json`). An existing `project-context/` at the project root keeps receiving files.
-- Name: `<NNN>-<type>-<topic>.<ext>`, with monotonic `<NNN>`. The prose follows the language of the request. The type stays the English piece id.
+- Name: a stable file with no `<NNN>` (`index.md`, `boundary.md`, `map.md`, `catalog.md`, `recommendation.md`, `slice-<concern>.md`, `<subject>/entry.md`, `<subject>/routes.md`). The same file is edited in place. The prose follows the language of the request. The type stays the English piece id.
 
 | Format | Description |
 | --- | --- |
 | `.md` | Index, boundary, slice, map, recommendation, catalog, entry, or routes. The catalog stays at the output root. The entry and the routes file live in `<subject>/`. |
-| `STATUS.md` | State of each file. Columns stay `N`, `archivo`, `estado`, `sustituye`, `notas`. |
-| `ORIGIN.json` | Folder marker: `suite`, `plugin`, `repository`, `convention` `adr-001`. Not an `<NNN>` file. The index lists a folder only when this file was read |
+| `STATUS.md` | State of each file. Columns stay `archivo`, `estado`, `notas`. |
+| `ORIGIN.json` | Folder marker: `suite`, `plugin`, `repository`, `convention` `adr-001`. Not a context file. The index lists a folder only when this file was read |
 
 ## Not in this plugin
 

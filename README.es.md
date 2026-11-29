@@ -12,7 +12,7 @@ Las instrucciones están en inglés. El archivo que guarda el plugin sigue el id
 
 El primer escaneo no arranca solo. El hook de la sesión solo marca deriva cuando ya hay una foto.
 
-Escribe `/context-start`. Deja la primera foto en `adrenaline/project-context/`: el índice, el límite, un corte por cada asunto que tenga fuente, el mapa y la recomendación cuando se leyó una señal. Un asunto sin fuente, y una recomendación sin señal, no son archivos. También escribe una frase en `AGENTS.md` en la raíz del proyecto, para que el agente abra el índice aceptado. Si esa frase ya está, el archivo se queda igual. Un propósito o una entidad externa que el repositorio no dice queda «no observado». No refresca.
+Escribe `/context-start`. Deja la primera foto en `adrenaline/project-context/`: el índice, el límite, un corte por cada asunto que tenga fuente, el mapa y la recomendación cuando se leyó una señal. Un asunto sin fuente se escribe igual y cada dato dice «no observado». Una recomendación sin señal se omite. También escribe una frase en `AGENTS.md` en la raíz del proyecto, para que el agente abra el índice aceptado. Si esa frase ya está, el archivo se queda igual. Un propósito o una entidad externa que el repositorio no dice queda «no observado». No refresca.
 
 Las mismas piezas, una por vez, siguen siendo `/context-index`, `/context-boundary`, `/context-slice`, `/context-map` y `/context-recommend`. Un proyecto nombrado tiene su carpeta con `/context-subject`.
 
@@ -20,7 +20,7 @@ El primer disparo y la actualización posterior están en [Orden de los commands
 
 ## Orden de los commands
 
-Dos caminos. En el primer disparo aún no hay foto: `/context-start` escribe el índice, el límite, los asuntos que tengan fuente, los proyectos y la lista de plugins cuando se leyó una señal. Cuando la foto ya existe, el camino es la actualización: el hook escribe `drift:` si un archivo citado cambió, y `/context-refresh` publica la siguiente instantánea. El primer camino no arranca solo.
+Dos caminos. En el primer disparo aún no hay foto: `/context-start` escribe el índice, el límite, los asuntos que tengan fuente, los proyectos y la lista de plugins cuando se leyó una señal. Cuando la foto ya existe, el camino es la actualización: el hook escribe `drift:` si un archivo citado cambió, y `/context-refresh` corrige el mismo archivo. El primer camino no arranca solo.
 
 ```mermaid
 flowchart TD
@@ -28,7 +28,7 @@ flowchart TD
   disparo -->|sí| primero["/context-start escribe el índice, el límite, los asuntos, los proyectos y la lista de plugins"]
   primero --> fin([Fin])
   disparo -->|no| deriva["El hook anota drift si un archivo citado cambió"]
-  deriva --> refresco["/context-refresh publica la siguiente instantánea"]
+  deriva --> refresco["/context-refresh corrige el mismo archivo"]
   refresco --> fin
 ```
 
@@ -54,7 +54,7 @@ Solo Cursor:
 
 - Rule `output-folder`, que deja cada archivo en `adrenaline/project-context/`.
 - Rule `context-fidelity`, que ata un hecho aceptado al archivo del que se leyó.
-- Hook `sessionStart` en `hooks/cursor-hooks.json`. Escribe `drift:` en `STATUS.md` cuando un archivo citado es más nuevo. No publica una instantánea.
+- Hook `sessionStart` en `hooks/cursor-hooks.json`. Escribe `drift:` en `STATUS.md` cuando un archivo citado es más nuevo. No edita la foto.
 
 Solo Claude Code:
 
@@ -85,7 +85,7 @@ gh skill install ADRenaline-Suite/plugin-project-context
 
 No usa variables ni servicios.
 
-Cada entrega se guarda en `adrenaline/project-context/` en la raíz del proyecto, con un `<NNN>` monótono que no se reutiliza. La carpeta mantiene `STATUS.md` (`proposed` | `accepted` | `deprecated` | `superseded`). Al elegir qué seguir, manda `accepted`. Junto a él, `ORIGIN.json` nombra este plugin (`suite`, `plugin`, `repository`, `convention` `adr-001`). No es un archivo `<NNN>`. El índice lista una carpeta como salida de la suite solo cuando ese archivo se leyó. La prosa sigue el idioma del pedido. El tipo del nombre sigue en inglés. Las columnas de `STATUS.md` siguen `N`, `archivo`, `estado`, `sustituye`, `notas`.
+Cada entrega se guarda en `adrenaline/project-context/` en la raíz del proyecto. Una pieza es un archivo de nombre fijo, y se corrige en el mismo sitio. La carpeta mantiene `STATUS.md` (`proposed` | `accepted` | `deprecated`). Al elegir qué seguir, manda `accepted`. Junto a él, `ORIGIN.json` nombra este plugin (`suite`, `plugin`, `repository`, `convention` `adr-001`). No es un archivo de contexto. El índice lista una carpeta como salida de la suite solo cuando ese archivo se leyó. La prosa sigue el idioma del pedido. El tipo del nombre sigue en inglés. Las columnas de `STATUS.md` siguen `archivo`, `estado`, `notas`.
 
 Si `adrenaline/project-context/` aún no existe y `project-context/` en la raíz ya tiene la salida de este plugin, los archivos siguen ahí.
 
@@ -109,7 +109,7 @@ El primer escaneo es [Empezar](#empezar): `/context-start`. En Claude Code, `/pl
 
 Antes de cerrar, el command comprueba la lista de terminado de ese skill y de esa pieza. Un archivo que falla una comprobación se corrige en el mismo turno, o no se marca `accepted`.
 
-Un hecho es `accepted` solo cuando cita una fuente o dice «no observado». Un corte sin fuente, una recomendación sin señal y un refresco sin `STATUS.md` no escriben nada. Una recomendación se queda en `proposed` hasta que la persona dice que esa lista es la que hay que seguir. No se instala nada.
+Un hecho es `accepted` solo cuando cita una fuente o dice «no observado». Un corte sin fuente se escribe igual y cada dato dice «no observado». Una recomendación sin señal se omite. Un refresco sin `STATUS.md` crea ese archivo y sigue. Una recomendación se queda en `proposed` hasta que la persona dice que esa lista es la que hay que seguir. No se instala nada.
 
 ## Para qué sirve cada command
 
@@ -137,7 +137,7 @@ Escribe qué entra, qué queda fuera y las personas o sistemas que nombra un arc
 
 #### `/context-slice`
 
-Escribe un asunto, como cómo se arranca, las convenciones, los módulos o los huecos. Cada frase cita el archivo del que salió. Úsalo cuando una tarea posterior deba abrir ese asunto y no el resto del repositorio. Sin archivo fuente, no escribe nada.
+Escribe un asunto, como cómo se arranca, las convenciones, los módulos o los huecos. Cada frase cita el archivo del que salió. Úsalo cuando una tarea posterior deba abrir ese asunto y no el resto del repositorio. Sin archivo fuente, el corte se escribe igual y cada dato dice «no observado». El índice no se detiene.
 
 #### `/context-map`
 
@@ -145,7 +145,7 @@ Escribe una fila por proyecto de este workspace y la relación que muestra un ar
 
 #### `/context-recommend`
 
-Escribe qué plugins de ADRenaline coinciden con una señal leída, como un OpenAPI o una dependencia de interfaz. La lista se queda en propuesta. Úsalo cuando quieras saber qué más instalar. No instala nada. Sin señal que coincida, no escribe nada.
+Escribe qué plugins de ADRenaline coinciden con una señal leída, como un OpenAPI o una dependencia de interfaz. La lista se queda en propuesta. Úsalo cuando quieras saber qué más instalar. No instala nada. Sin señal que coincida, esta pieza se omite y el resto se entrega.
 
 #### `/context-subject`
 
@@ -153,7 +153,7 @@ Escribe una carpeta para un proyecto que la persona nombró. La carpeta lleva do
 
 #### `/context-refresh`
 
-Lee las fuentes que citan los cortes aceptados. Si una fuente cambió, escribe el siguiente archivo y marca el anterior como sustituido. Si el propósito, el límite o la recomendación quedaron viejos, marca la deriva y nombra el command que reescribe esa pieza. No inventa un propósito nuevo. Sin una foto previa, no escribe nada.
+Lee las fuentes que citan los cortes aceptados. Si una fuente cambió, corrige ese mismo archivo. Si el propósito, el límite o la recomendación quedaron viejos, marca la deriva y nombra el command que reescribe esa pieza. No inventa un propósito nuevo. Sin una foto previa, crea `STATUS.md` y sigue.
 
 ## Skills
 
@@ -178,16 +178,16 @@ Lee las fuentes que citan los cortes aceptados. Si una fuente cambió, escribe e
 
 | Archivo | Qué guarda |
 | --- | --- |
-| `<NNN>-index-<tema>.md` | Entidad de interés, propósito, dónde mirar después, salida de la suite |
-| `<NNN>-boundary-<tema>.md` | Dentro, fuera, entidades externas |
-| `<NNN>-slice-<tema>.md` | Un asunto, cada hecho con su fuente |
-| `<NNN>-map-<tema>.md` | Proyectos y relaciones observadas |
-| `<NNN>-recommendation-<tema>.md` | Plugins de la suite ligados a una señal, `proposed` |
-| `<subject>/<NNN>-entry-<tema>.md` | Un proyecto nombrado: ruta de código, puerto, cómo arranca, dependencias, rol cuando un archivo lo dice |
-| `<subject>/<NNN>-routes-<tema>.md` | Rutas copiadas de un archivo de rutas o de API, o una fila de «no observado» |
-| `<NNN>-catalog-<tema>.md` | Ruta de código, carpeta y los dos archivos, para que una tarea posterior abra la carpeta correcta |
-| `STATUS.md` | `N`, `archivo`, `estado`, `sustituye`, `notas` |
-| `ORIGIN.json` | Marcador de la carpeta: `suite`, `plugin`, `repository`, `convention` `adr-001`. No es un archivo `<NNN>` |
+| `index.md` | Entidad de interés, propósito, dónde mirar después, salida de la suite |
+| `boundary.md` | Dentro, fuera, entidades externas |
+| `slice-<asunto>.md` | Un asunto, cada hecho con su fuente |
+| `map.md` | Proyectos y relaciones observadas |
+| `recommendation.md` | Plugins de la suite ligados a una señal, `proposed` |
+| `<subject>/entry.md` | Un proyecto nombrado: ruta de código, puerto, cómo arranca, dependencias, rol cuando un archivo lo dice |
+| `<subject>/routes.md` | Rutas copiadas de un archivo de rutas o de API, o una fila de «no observado» |
+| `catalog.md` | Ruta de código, carpeta y los dos archivos, para que una tarea posterior abra la carpeta correcta |
+| `STATUS.md` | `archivo`, `estado`, `notas` |
+| `ORIGIN.json` | Marcador de la carpeta: `suite`, `plugin`, `repository`, `convention` `adr-001`. No es un archivo de contexto |
 
 ## Licencia
 

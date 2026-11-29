@@ -54,7 +54,7 @@ Qué plugins de ADRenaline coinciden con una señal que se leyó, y la ruta de e
 ## Plantilla
 
 ```markdown
-# <NNN> — Recomendación
+# Recomendación
 
 - Estado: proposed
 - Leído: <yyyy-MM-ddTHH:mm:ssZ>
@@ -78,7 +78,7 @@ Estado: `proposed`. Una fila: `plugin-apis`, señal `openapi.yaml`, fuente `open
 
 ## Prerrequisitos
 
-- **Señal.** Al menos una fila de la tabla coincidió con un archivo leído en este turno. Si ninguna coincidió, no escribas nada de esta pieza.
+- **Señal.** Al menos una fila de la tabla coincidió con un archivo leído en este turno. Si ninguna coincidió, omite esta pieza y entrega el resto. No detengas el índice.
 
 ## Prompts
 

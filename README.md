@@ -12,7 +12,7 @@ The instructions are in English. The file the plugin saves follows the language 
 
 The first scan does not run by itself. The session hook only marks drift after a picture already exists.
 
-Type `/context-start`. It writes the first picture in `adrenaline/project-context/`: the index, the boundary, a slice for each concern that has a source, the map, and the recommendation when a signal was read. A concern with no source, and a recommendation with no signal, are not files. It also writes one sentence into `AGENTS.md` at the project root, telling the agent to open the accepted index. If that sentence is already there, the file stays as it is. A purpose or an external entity the repository does not state stays "not observed". It does not refresh.
+Type `/context-start`. It writes the first picture in `adrenaline/project-context/`: the index, the boundary, a slice for each concern that has a source, the map, and the recommendation when a signal was read. A concern with no source is still written, and each fact says "not observed". A recommendation with no signal is skipped. It also writes one sentence into `AGENTS.md` at the project root, telling the agent to open the accepted index. If that sentence is already there, the file stays as it is. A purpose or an external entity the repository does not state stays "not observed". It does not refresh.
 
 The same pieces, one at a time, stay `/context-index`, `/context-boundary`, `/context-slice`, `/context-map`, and `/context-recommend`. A named project gets its own folder with `/context-subject`.
 
@@ -20,7 +20,7 @@ The first run and the later update are in [Order of the commands](#order-of-the-
 
 ## Order of the commands
 
-Two paths. On the first run there is no picture yet: `/context-start` writes the index, the boundary, the concerns that have a source, the projects, and the plugin list when a signal was read. When a picture already exists, that is the update: the hook writes `drift:` if a cited file changed, and `/context-refresh` publishes the next snapshot. The first path does not run by itself.
+Two paths. On the first run there is no picture yet: `/context-start` writes the index, the boundary, the concerns that have a source, the projects, and the plugin list when a signal was read. When a picture already exists, that is the update: the hook writes `drift:` if a cited file changed, and `/context-refresh` corrects the same file. The first path does not run by itself.
 
 ```mermaid
 flowchart TD
@@ -28,7 +28,7 @@ flowchart TD
   firstTime -->|yes| startCmd["/context-start writes the index, the boundary, the concerns, the projects, and the plugin list"]
   startCmd --> doneNode([Stop])
   firstTime -->|no| drift["The hook writes drift if a cited file changed"]
-  drift --> refresh["/context-refresh publishes the next snapshot"]
+  drift --> refresh["/context-refresh corrects the same file"]
   refresh --> doneNode
 ```
 
@@ -54,7 +54,7 @@ Cursor only:
 
 - Rule `output-folder`, which keeps every file in `adrenaline/project-context/`.
 - Rule `context-fidelity`, which keeps an accepted fact tied to the file it was read from.
-- Hook `sessionStart` in `hooks/cursor-hooks.json`. It writes `drift:` in `STATUS.md` when a cited file is newer. It does not publish a snapshot.
+- Hook `sessionStart` in `hooks/cursor-hooks.json`. It writes `drift:` in `STATUS.md` when a cited file is newer. It does not edit the picture.
 
 Claude Code only:
 
@@ -85,7 +85,7 @@ gh skill install ADRenaline-Suite/plugin-project-context
 
 It uses no variables and no services.
 
-Each delivery is saved in `adrenaline/project-context/` at the project root, with a monotonic `<NNN>` that is not reused. The folder keeps `STATUS.md` (`proposed` | `accepted` | `deprecated` | `superseded`). When choosing what to follow, `accepted` wins. Beside it, `ORIGIN.json` names this plugin (`suite`, `plugin`, `repository`, `convention` `adr-001`). It is not an `<NNN>` file. The index lists a folder as suite output only when that file was read. The prose follows the language of the request. The type in the file name stays the English piece id. The `STATUS.md` columns stay `N`, `archivo`, `estado`, `sustituye`, `notas`.
+Each delivery is saved in `adrenaline/project-context/` at the project root. A piece is one file with a stable name, edited in place. The folder keeps `STATUS.md` (`proposed` | `accepted` | `deprecated`). When choosing what to follow, `accepted` wins. Beside it, `ORIGIN.json` names this plugin (`suite`, `plugin`, `repository`, `convention` `adr-001`). It is not a context file. The index lists a folder as suite output only when that file was read. The prose follows the language of the request. The type in the file name stays the English piece id. The `STATUS.md` columns stay `archivo`, `estado`, `notas`.
 
 If `adrenaline/project-context/` does not exist yet and `project-context/` at the project root already holds this plugin's output, files keep going there.
 
@@ -109,7 +109,7 @@ The first scan is [Start](#start): `/context-start`. In Claude Code, `/plugin-pr
 
 Before it closes, the command checks the done list of that skill and of that piece. A file that fails a check is corrected in the same turn, or it is not marked `accepted`.
 
-A fact is `accepted` only when it cites a source or says "not observed". A slice with no source, a recommendation with no signal, and a refresh with no `STATUS.md` write nothing. A recommendation stays `proposed` until the person says that list is the one to follow. Nothing is installed.
+A fact is `accepted` only when it cites a source or says "not observed". A slice with no source is still written, and each fact says "not observed". A recommendation with no signal is skipped. A refresh with no `STATUS.md` creates that file and continues. A recommendation stays `proposed` until the person says that list is the one to follow. Nothing is installed.
 
 ## What each command is for
 
@@ -137,7 +137,7 @@ Writes what is inside, what is outside, and the people or systems a file names. 
 
 #### `/context-slice`
 
-Writes one concern, such as how to run, the conventions, the modules, or the gaps. Each sentence cites the file it came from. Use it when a later task should open that concern and not the rest of the repository. With no source file, it writes nothing.
+Writes one concern, such as how to run, the conventions, the modules, or the gaps. Each sentence cites the file it came from. Use it when a later task should open that concern and not the rest of the repository. With no source file, the slice is still written and each fact says "not observed". The index does not stop.
 
 #### `/context-map`
 
@@ -145,7 +145,7 @@ Writes one row per project in this workspace and the relation a file shows betwe
 
 #### `/context-recommend`
 
-Writes which ADRenaline plugins match a signal that was read, such as an OpenAPI file or a UI dependency. The list stays a proposal. Use it when you want to know what else to install. It does not install anything. With no matching signal, it writes nothing.
+Writes which ADRenaline plugins match a signal that was read, such as an OpenAPI file or a UI dependency. The list stays a proposal. Use it when you want to know what else to install. It does not install anything. With no matching signal, this piece is skipped and the rest is delivered.
 
 #### `/context-subject`
 
@@ -153,7 +153,7 @@ Writes one folder for a project the person named. The folder holds two files: an
 
 #### `/context-refresh`
 
-Reads the sources the accepted slices cite. When a source changed, it writes the next file and marks the previous one superseded. When the purpose, the boundary, or the recommendation is stale, it marks drift and names the command that rewrites that piece. It does not invent a new purpose. With no earlier picture, it writes nothing.
+Reads the sources the accepted slices cite. When a source changed, it edits that same file. When the purpose, the boundary, or the recommendation is stale, it marks drift and names the command that rewrites that piece. It does not invent a new purpose. With no earlier picture, it creates `STATUS.md` and continues.
 
 ## Skills
 
@@ -178,16 +178,16 @@ Reads the sources the accepted slices cite. When a source changed, it writes the
 
 | File | What it holds |
 | --- | --- |
-| `<NNN>-index-<topic>.md` | Entity of interest, purpose, where to look next, suite output |
-| `<NNN>-boundary-<topic>.md` | Inside, outside, external entities |
-| `<NNN>-slice-<topic>.md` | One concern, each fact with its source |
-| `<NNN>-map-<topic>.md` | Projects and observed relations |
-| `<NNN>-recommendation-<topic>.md` | Suite plugins matched to a signal, `proposed` |
-| `<subject>/<NNN>-entry-<topic>.md` | One named project: code path, port, how it starts, dependencies, role when a file states it |
-| `<subject>/<NNN>-routes-<topic>.md` | Routes copied from a routes or API file, or one row of "not observed" |
-| `<NNN>-catalog-<topic>.md` | Code path, folder, and the two files, so a later task opens the right folder |
-| `STATUS.md` | `N`, `archivo`, `estado`, `sustituye`, `notas` |
-| `ORIGIN.json` | Folder marker: `suite`, `plugin`, `repository`, `convention` `adr-001`. Not an `<NNN>` file |
+| `index.md` | Entity of interest, purpose, where to look next, suite output |
+| `boundary.md` | Inside, outside, external entities |
+| `slice-<concern>.md` | One concern, each fact with its source |
+| `map.md` | Projects and observed relations |
+| `recommendation.md` | Suite plugins matched to a signal, `proposed` |
+| `<subject>/entry.md` | One named project: code path, port, how it starts, dependencies, role when a file states it |
+| `<subject>/routes.md` | Routes copied from a routes or API file, or one row of "not observed" |
+| `catalog.md` | Code path, folder, and the two files, so a later task opens the right folder |
+| `STATUS.md` | `archivo`, `estado`, `notas` |
+| `ORIGIN.json` | Folder marker: `suite`, `plugin`, `repository`, `convention` `adr-001`. Not a context file |
 
 ## License
 
